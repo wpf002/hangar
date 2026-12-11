@@ -36,15 +36,18 @@ pnpm dev          # or: pnpm start
 ## Keep it running (no terminal needed)
 
 ```bash
-pnpm service:install     # runs Hangar from login via launchd; restarts it if it crashes
-pnpm menubar:install     # ✈︎ in the menu bar (needs SwiftBar: brew install --cask swiftbar)
+pnpm app:install
 ```
 
-The menu bar shows how many projects are airborne, opens the flight line, launches any project with a repo (grouped by bay), and opens or shuts down running ones. It also has Restart Hangar, Stop Hangar, and View Logs.
+This builds **Hangar.app** (needs Xcode's command line tools for `swiftc`), installs it to `~/Applications`, and starts it. It lives in the menu bar as ✈︎, runs the server, restarts it if it crashes, and opens at login.
 
-Other controls: `bash scripts/hangarctl.sh start|stop|restart|status|logs|open|uninstall`. Logs live in `~/Library/Logs/Hangar/hangar.log`.
+The ✈︎ menu shows how many projects are airborne, opens the flight line, launches any project with a repo (grouped by bay), and opens or shuts down running ones. It also has Restart Server, Open Logs, Open At Login, and Quit Hangar.
 
-Run `service:install` from your normal Terminal: it captures that shell's `PATH`, so projects the service launches find `pnpm` and `node` the same way you do.
+The first time, macOS asks whether Hangar can access your Documents folder. Click **Allow**: your repos live there, and the projects Hangar launches inherit that permission.
+
+Why an app instead of a launchd agent: macOS blocks background agents from reading `~/Documents`, so an agent can't start the server or your projects. An app gets a one-time permission prompt instead.
+
+Run `app:install` from your normal terminal. It bakes in that shell's `PATH`, so projects Hangar launches find `pnpm` and `node` the same way you do. Re-run it after changing your Node setup. Logs live in `~/Library/Logs/Hangar/hangar.log`.
 
 ## Configure
 

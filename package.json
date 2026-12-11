@@ -12,10 +12,8 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "seed": "node scripts/seed.mjs",
-    "service:install": "bash scripts/hangarctl.sh install",
-    "service:uninstall": "bash scripts/hangarctl.sh uninstall",
-    "service:status": "bash scripts/hangarctl.sh status",
-    "menubar:install": "bash scripts/hangarctl.sh menubar"
+    "app:install": "bash scripts/build-app.sh",
+    "service:uninstall": "bash scripts/hangarctl.sh uninstall"
   },
   "dependencies": {
     "@fastify/static": "^7.0.4",
