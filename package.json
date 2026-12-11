@@ -1,0 +1,29 @@
+{
+  "name": "hangar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local flight line for the Foti Ventures project fleet — see every project, its status and repo, and launch it on your machine in one click.",
+  "packageManager": "pnpm@9.0.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "seed": "node scripts/seed.mjs",
+    "service:install": "bash scripts/hangarctl.sh install",
+    "service:uninstall": "bash scripts/hangarctl.sh uninstall",
+    "service:status": "bash scripts/hangarctl.sh status",
+    "menubar:install": "bash scripts/hangarctl.sh menubar"
+  },
+  "dependencies": {
+    "@fastify/static": "^7.0.4",
+    "fastify": "^4.28.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2"
+  }
+}
