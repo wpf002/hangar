@@ -1,4 +1,4 @@
-// Regenerates projects.json from the master fleet list.
+// Regenerates projects.json from the master project list.
 // Run:  node scripts/seed.mjs   (or: pnpm seed)
 // Safe to re-run: it preserves per-project overrides (status, port, devCommand, note)
 // already saved in projects.json.
@@ -49,7 +49,7 @@ const DATA = [
 ["Rafter","Construction","Fixed-price roof quoting with mandatory variance-attributed closeout feeding a price model","rafter",null,"active"],
 ["Trace","Design & Engineering","Hand-drawn sketch + a stated scale into exact DXF/SVG/STEP via vision + confirmed dims","trace",null,"active"],
 ["Flyover","Developer Tools","Plug in any codebase, get a 3D map you can fly through, shaped uniquely per repo","flyover",null,"active"],
-["Hangar","Developer Tools","Local flight line for the whole fleet; status, repo, one-click Launch, menu bar control","hangar",null,"active"],
+["Hangar","Developer Tools","Local dashboard for every project; status, repo, one-click run, menu bar control","hangar",null,"active"],
 ["Keel","Developer Tools","AI production engineer; reads merged PRs, generates monitors, triages breaks, remediates","keel",null,"active"],
 ["Roto","Developer Tools","Claude Code skill that films a reference animation and rebuilds it in your stack",null,null,"idea"],
 ["Schematic","Developer Tools","Claude skill + TS kit that explains an idea as a live isometric machine","schematic",null,"active"],
@@ -188,18 +188,11 @@ if (existsSync(OUT)) {
   } catch {}
 }
 
-// Tail numbers are permanent: existing projects keep theirs, new ones get the next free number.
-let nextTail = 0;
-for (const p of Object.values(prev)) {
-  const n = parseInt(String(p.tail || "").replace("FV-", ""), 10);
-  if (n > nextTail) nextTail = n;
-}
 const projects = DATA.map(([name, category, description, repo, github, status]) => {
   const id = slug(name);
   const o = prev[id] || {};
   return {
     id,
-    tail: o.tail || "FV-" + String(++nextTail).padStart(3, "0"),
     name,
     category,
     description,

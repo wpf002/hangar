@@ -2,7 +2,7 @@
 //
 // Why an app and not a launchd agent: macOS blocks background agents from
 // reading ~/Documents. A normal app gets a one-time "allow access" prompt, and
-// everything it starts (the server, and the projects the server launches)
+// everything it starts (the server, and the projects the server starts)
 // inherits that permission.
 //
 // Built by scripts/build-app.sh, which also generates Config.swift.
@@ -12,9 +12,9 @@ import ServiceManagement
 
 // MARK: - /api/state shape (only the fields the menu needs)
 
-struct FleetState: Decodable {
-    struct Fleet: Decodable { let airborne: Int }
-    struct Flight: Decodable {
+struct HangarState: Decodable {
+    struct Counts: Decodable { let running: Int }
+    struct Run: Decodable {
         let state: String
         let port: Int?
         let url: String?
@@ -24,9 +24,9 @@ struct FleetState: Decodable {
         let name: String
         let category: String
         let repoExists: Bool
-        let flight: Flight
+        let run: Run
     }
-    let fleet: Fleet
+    let counts: Counts
     let projects: [Project]
 }
 
@@ -39,7 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var restarting = false
     private var crashCount = 0
     private var lastStart = Date.distantPast
-    private var state: FleetState?
+    private var state: HangarState?
     private var online = false
     private var pollTimer: Timer?
     private var sigterm: DispatchSourceSignal?
@@ -59,7 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.delegate = self
         statusItem.menu = menu
 
-        // Quit cleanly on SIGTERM (logout, `pkill`), so launched projects get shut down too.
+        // Quit cleanly on SIGTERM (logout, `pkill`), so projects it started get stopped too.
         signal(SIGTERM, SIG_IGN)
         let src = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
         src.setEventHandler { NSApp.terminate(nil) }
@@ -75,9 +75,41 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         quitting = true
         guard let s = server, s.isRunning else { return }
-        s.terminate() // SIGTERM: the server shuts down every project it launched
+        s.terminate() // SIGTERM: the server stops every project it started
         let deadline = Date().addingTimeInterval(3)
         while s.isRunning && Date() < deadline { usleep(50_000) }
+    }
+
+    // hangar://start (from the page's "Start Hangar" link) and hangar://open (from anywhere).
+    // macOS launches Hangar.app first if it isn't running.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        for url in urls where url.scheme == "hangar" {
+            switch url.host ?? "open" {
+            case "restart": restartServer()
+            case "start": ensureServer(thenOpen: false)
+            default: ensureServer(thenOpen: true)
+            }
+        }
+    }
+
+    private func ensureServer(thenOpen: Bool) {
+        crashCount = 0
+        ping { [weak self] up in
+            guard let self else { return }
+            if up {
+                if thenOpen { self.openHangar() }
+                return
+            }
+            if self.server == nil { self.spawnServer() }
+            self.waitUp(tries: 30) { ok in if ok && thenOpen { self.openHangar() } }
+        }
+    }
+
+    private func waitUp(tries: Int, _ done: @escaping (Bool) -> Void) {
+        ping { [weak self] up in
+            if up || tries <= 0 { return done(up) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { self?.waitUp(tries: tries - 1, done) }
+        }
     }
 
     // MARK: Server lifecycle
@@ -93,7 +125,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func spawnServer() {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: Config.node)
-        p.arguments = [Config.tsxCli, "src/server.ts"]
+        // Watch mode: when Hangar's own code changes, the server restarts itself and the page reloads.
+        p.arguments = [Config.tsxCli, "watch", "--clear-screen=false", "src/server.ts"]
         p.currentDirectoryURL = URL(fileURLWithPath: Config.repo)
         var env = ProcessInfo.processInfo.environment
         env["PATH"] = Config.path
@@ -150,12 +183,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func poll() {
         guard let url = URL(string: "\(base)/api/state") else { return }
         session.dataTask(with: url) { [weak self] data, _, _ in
-            let decoded = data.flatMap { try? JSONDecoder().decode(FleetState.self, from: $0) }
+            let decoded = data.flatMap { try? JSONDecoder().decode(HangarState.self, from: $0) }
             DispatchQueue.main.async {
                 guard let self else { return }
                 self.state = decoded
                 self.online = decoded != nil
-                let n = decoded?.fleet.airborne ?? 0
+                let n = decoded?.counts.running ?? 0
                 self.statusItem.button?.title = n > 0 ? "✈︎ \(n)" : "✈︎"
                 self.statusItem.button?.appearsDisabled = !self.online
             }
@@ -178,7 +211,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         let header: String
         if let s = state {
-            header = "Hangar · \(s.fleet.airborne) airborne"
+            header = "Hangar · \(s.counts.running) running"
         } else if server != nil {
             header = "Hangar is starting…"
         } else {
@@ -187,34 +220,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let h = NSMenuItem(title: header, action: nil, keyEquivalent: "")
         h.isEnabled = false
         menu.addItem(h)
-        menu.addItem(item("Open Flight Line", #selector(openFlightLine), key: "o"))
+        menu.addItem(item("Open Hangar", #selector(openHangar), key: "o"))
 
         let projects = state?.projects ?? []
-        let air = projects.filter { $0.flight.state == "airborne" || $0.flight.state == "spinning-up" }
-        let airIDs = Set(air.map { $0.id })
+        let runningNow = projects.filter { $0.run.state == "running" || $0.run.state == "starting" }
+        let runningIDs = Set(runningNow.map { $0.id })
 
-        if !air.isEmpty {
+        if !runningNow.isEmpty {
             menu.addItem(.separator())
-            for p in air {
+            for p in runningNow {
                 var title = p.name
-                if let port = p.flight.port { title += " · :\(port)" }
-                if p.flight.state == "spinning-up" { title += " (spinning up)" }
+                if let port = p.run.port { title += " · :\(port)" }
+                if p.run.state == "starting" { title += " (starting)" }
                 let mi = NSMenuItem(title: title, action: nil, keyEquivalent: "")
                 let sub = NSMenu()
-                if let u = p.flight.url { sub.addItem(item("Open", #selector(openLink(_:)), rep: u)) }
-                sub.addItem(item("Shut Down", #selector(shutDown(_:)), rep: p.id))
+                if let u = p.run.url { sub.addItem(item("Open", #selector(openLink(_:)), rep: u)) }
+                sub.addItem(item("Stop", #selector(stopProject(_:)), rep: p.id))
                 mi.submenu = sub
                 menu.addItem(mi)
             }
         }
 
-        let ready = projects.filter { $0.repoExists && !airIDs.contains($0.id) }
+        let ready = projects.filter { $0.repoExists && !runningIDs.contains($0.id) }
         if !ready.isEmpty {
             menu.addItem(.separator())
-            let launch = NSMenuItem(title: "Launch", action: nil, keyEquivalent: "")
+            let launch = NSMenuItem(title: "Run", action: nil, keyEquivalent: "")
             let launchMenu = NSMenu()
             var order: [String] = []
-            var byCat: [String: [FleetState.Project]] = [:]
+            var byCat: [String: [HangarState.Project]] = [:]
             for p in ready {
                 if byCat[p.category] == nil { order.append(p.category) }
                 byCat[p.category, default: []].append(p)
@@ -223,7 +256,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 let catItem = NSMenuItem(title: cat, action: nil, keyEquivalent: "")
                 let catMenu = NSMenu()
                 for p in byCat[cat] ?? [] {
-                    catMenu.addItem(item(p.name, #selector(launchProject(_:)), rep: p.id))
+                    catMenu.addItem(item(p.name, #selector(runProject(_:)), rep: p.id))
                 }
                 catItem.submenu = catMenu
                 launchMenu.addItem(catItem)
@@ -251,7 +284,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     // MARK: Actions
 
-    @objc private func openFlightLine() {
+    @objc private func openHangar() {
         if let url = URL(string: "http://localhost:\(Config.port)") { NSWorkspace.shared.open(url) }
     }
 
@@ -259,11 +292,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let s = sender.representedObject as? String, let url = URL(string: s) { NSWorkspace.shared.open(url) }
     }
 
-    @objc private func launchProject(_ sender: NSMenuItem) {
+    @objc private func runProject(_ sender: NSMenuItem) {
         if let id = sender.representedObject as? String { post("/api/launch/\(id)") }
     }
 
-    @objc private func shutDown(_ sender: NSMenuItem) {
+    @objc private func stopProject(_ sender: NSMenuItem) {
         if let id = sender.representedObject as? String { post("/api/stop/\(id)") }
     }
 

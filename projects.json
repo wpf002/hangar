@@ -9,7 +9,6 @@
   "projects": [
     {
       "id": "field-ledger",
-      "tail": "FV-001",
       "name": "Field & Ledger",
       "category": "Agriculture",
       "description": "Schedule-F-native integer-cents farm accounting app with grounded AI assistant",
@@ -22,7 +21,6 @@
     },
     {
       "id": "brindle",
-      "tail": "FV-002",
       "name": "Brindle",
       "category": "Agriculture",
       "description": "Self-serve livestock auction platform; genetics a first-class lot type with native EPDs",
@@ -35,7 +33,6 @@
     },
     {
       "id": "stud",
-      "tail": "FV-003",
       "name": "Stud",
       "category": "Agriculture",
       "description": "Dog breeding platform",
@@ -48,7 +45,6 @@
     },
     {
       "id": "flint",
-      "tail": "FV-004",
       "name": "Flint",
       "category": "AI Infrastructure",
       "description": "Vendor-neutral TypeScript AI seam layer used across all projects",
@@ -61,7 +57,6 @@
     },
     {
       "id": "trident",
-      "tail": "FV-005",
       "name": "Trident",
       "category": "AI Infrastructure",
       "description": "Multi-model AI orchestration; parallel + chain, verdict scoring",
@@ -74,7 +69,6 @@
     },
     {
       "id": "prophet",
-      "tail": "FV-006",
       "name": "Prophet",
       "category": "AI Infrastructure",
       "description": "Time-series forecasting service, benchmarks models, live on Railway",
@@ -87,7 +81,6 @@
     },
     {
       "id": "forge",
-      "tail": "FV-007",
       "name": "Forge",
       "category": "AI Infrastructure",
       "description": "Autonomous app builder that generates full-stack apps and hardens them before ship",
@@ -100,7 +93,6 @@
     },
     {
       "id": "nexus",
-      "tail": "FV-008",
       "name": "Nexus",
       "category": "AI Infrastructure",
       "description": "Standalone MCP server for shared persistent memory and tool access across models",
@@ -113,7 +105,6 @@
     },
     {
       "id": "helm",
-      "tail": "FV-009",
       "name": "Helm",
       "category": "AI Infrastructure",
       "description": "Custom macOS terminal merging a real shell and the Claude agent loop",
@@ -126,7 +117,6 @@
     },
     {
       "id": "anvil",
-      "tail": "FV-010",
       "name": "Anvil",
       "category": "AI Infrastructure",
       "description": "Adversarial invariant engine plus lesson substrate",
@@ -139,7 +129,6 @@
     },
     {
       "id": "temper",
-      "tail": "FV-011",
       "name": "Temper",
       "category": "AI Infrastructure",
       "description": "Recursive harness refinement for Claude Code agents; control probes, canary gate",
@@ -152,7 +141,6 @@
     },
     {
       "id": "satchel",
-      "tail": "FV-012",
       "name": "Satchel",
       "category": "AI Infrastructure",
       "description": "Local low-storage vector index (LEANN-style); CLI, MCP server, Nexus backend",
@@ -165,7 +153,6 @@
     },
     {
       "id": "lattice",
-      "tail": "FV-013",
       "name": "Lattice",
       "category": "AI Infrastructure",
       "description": "Typed, branchable graph memory for agents; three-way merge, hybrid retrieval",
@@ -178,7 +165,6 @@
     },
     {
       "id": "almanac",
-      "tail": "FV-014",
       "name": "Almanac",
       "category": "AI Infrastructure",
       "description": "Local self-writing wiki from your docs and agent research; every claim verified",
@@ -191,7 +177,6 @@
     },
     {
       "id": "guild",
-      "tail": "FV-015",
       "name": "Guild",
       "category": "AI Infrastructure",
       "description": "Expert marketplace for AI training data and evals; vetting, task queue, leaderboards",
@@ -204,7 +189,6 @@
     },
     {
       "id": "hoard",
-      "tail": "FV-016",
       "name": "Hoard",
       "category": "AI Infrastructure",
       "description": "One second brain for you and your agents; markdown vault, handoffs, lesson promotion",
@@ -217,7 +201,6 @@
     },
     {
       "id": "outrider",
-      "tail": "FV-017",
       "name": "Outrider",
       "category": "AI Infrastructure",
       "description": "External gateway between an agent and its tools; six fail-closed gates, hash-chained audit",
@@ -230,7 +213,6 @@
     },
     {
       "id": "mockup",
-      "tail": "FV-018",
       "name": "Mockup",
       "category": "AI Infrastructure",
       "description": "Local model writes Blender scenes, a geometric critic flags bad parts, model revises",
@@ -243,7 +225,6 @@
     },
     {
       "id": "bellwether",
-      "tail": "FV-019",
       "name": "Bellwether",
       "category": "Business Intel",
       "description": "Industry-aware market intelligence; auditable pipeline over web/news/social",
@@ -256,7 +237,6 @@
     },
     {
       "id": "strata",
-      "tail": "FV-020",
       "name": "STRATA",
       "category": "Business Intel",
       "description": "Real estate intelligence platform, a Bloomberg Terminal for real estate; web and mobile",
@@ -269,7 +249,6 @@
     },
     {
       "id": "graft",
-      "tail": "FV-021",
       "name": "Graft",
       "category": "Business Intel",
       "description": "(needs description)",
@@ -282,7 +261,6 @@
     },
     {
       "id": "linchpin",
-      "tail": "FV-022",
       "name": "Linchpin",
       "category": "Business Intel",
       "description": "Franchise fragility engine scoring which characters/creators actually carry an IP",
@@ -295,7 +273,6 @@
     },
     {
       "id": "civic",
-      "tail": "FV-023",
       "name": "Civic",
       "category": "Civic Tech",
       "description": "Issue-first voter guide showing where candidates stand; built for first-time voters",
@@ -308,7 +285,6 @@
     },
     {
       "id": "betterman-reader",
-      "tail": "FV-024",
       "name": "BetterMan Reader",
       "category": "Client Work",
       "description": "Reading app surfacing three publications with push notifications",
@@ -321,7 +297,6 @@
     },
     {
       "id": "guru",
-      "tail": "FV-025",
       "name": "Guru",
       "category": "Client Work",
       "description": "LinkedIn GTM engine built for Drew",
@@ -334,7 +309,6 @@
     },
     {
       "id": "bidwright",
-      "tail": "FV-026",
       "name": "BidWright",
       "category": "Construction",
       "description": "AI bid-response platform for subcontractors; ITB PDFs into structured editable bids",
@@ -347,7 +321,6 @@
     },
     {
       "id": "plumb",
-      "tail": "FV-027",
       "name": "Plumb",
       "category": "Construction",
       "description": "QuickBooks-connected cash forecast, per-job margin, bid/no-bid call for commercial subs",
@@ -360,7 +333,6 @@
     },
     {
       "id": "rafter",
-      "tail": "FV-028",
       "name": "Rafter",
       "category": "Construction",
       "description": "Fixed-price roof quoting with mandatory variance-attributed closeout feeding a price model",
@@ -373,7 +345,6 @@
     },
     {
       "id": "trace",
-      "tail": "FV-029",
       "name": "Trace",
       "category": "Design & Engineering",
       "description": "Hand-drawn sketch + a stated scale into exact DXF/SVG/STEP via vision + confirmed dims",
@@ -386,7 +357,6 @@
     },
     {
       "id": "flyover",
-      "tail": "FV-030",
       "name": "Flyover",
       "category": "Developer Tools",
       "description": "Plug in any codebase, get a 3D map you can fly through, shaped uniquely per repo",
@@ -399,10 +369,9 @@
     },
     {
       "id": "hangar",
-      "tail": "FV-156",
       "name": "Hangar",
       "category": "Developer Tools",
-      "description": "Local flight line for the whole fleet; status, repo, one-click Launch, menu bar control",
+      "description": "Local dashboard for every project; status, repo, one-click run, menu bar control",
       "repo": "hangar",
       "github": "hangar",
       "status": "active",
@@ -412,7 +381,6 @@
     },
     {
       "id": "keel",
-      "tail": "FV-031",
       "name": "Keel",
       "category": "Developer Tools",
       "description": "AI production engineer; reads merged PRs, generates monitors, triages breaks, remediates",
@@ -425,7 +393,6 @@
     },
     {
       "id": "roto",
-      "tail": "FV-032",
       "name": "Roto",
       "category": "Developer Tools",
       "description": "Claude Code skill that films a reference animation and rebuilds it in your stack",
@@ -438,7 +405,6 @@
     },
     {
       "id": "schematic",
-      "tail": "FV-033",
       "name": "Schematic",
       "category": "Developer Tools",
       "description": "Claude skill + TS kit that explains an idea as a live isometric machine",
@@ -451,7 +417,6 @@
     },
     {
       "id": "waggle",
-      "tail": "FV-034",
       "name": "Waggle",
       "category": "Developer Tools",
       "description": "Wide terminal canvas steered by hand gestures and voice; starts coding agents",
@@ -464,7 +429,6 @@
     },
     {
       "id": "writ",
-      "tail": "FV-035",
       "name": "Writ",
       "category": "Developer Tools",
       "description": "Governed plan state for coding agents; evidence-gated criteria; standalone + in Nexus",
@@ -477,7 +441,6 @@
     },
     {
       "id": "zenith",
-      "tail": "FV-036",
       "name": "Zenith",
       "category": "Developer Tools",
       "description": "In-house GitHub star tracker; ranks AI repos by 4-week star growth",
@@ -490,7 +453,6 @@
     },
     {
       "id": "shindig",
-      "tail": "FV-037",
       "name": "Shindig",
       "category": "Events",
       "description": "Reads a Pinterest board's look and matches it to local venues and vendors; DFW first",
@@ -503,7 +465,6 @@
     },
     {
       "id": "church-diagnostic",
-      "tail": "FV-038",
       "name": "Church Diagnostic",
       "category": "Faith",
       "description": "Church health/discipleship diagnostic platform (BHIS)",
@@ -516,7 +477,6 @@
     },
     {
       "id": "cairn",
-      "tail": "FV-039",
       "name": "Cairn",
       "category": "Faith",
       "description": "Christian parenting app for BetterMan",
@@ -529,7 +489,6 @@
     },
     {
       "id": "koine",
-      "tail": "FV-040",
       "name": "Koine",
       "category": "Faith",
       "description": "Open monorepo for low-resource Bible translation; Winnow + Ford",
@@ -542,7 +501,6 @@
     },
     {
       "id": "mellow",
-      "tail": "FV-041",
       "name": "Mellow",
       "category": "Faith",
       "description": "Web3 Christian community platform",
@@ -555,7 +513,6 @@
     },
     {
       "id": "moonstitch",
-      "tail": "FV-042",
       "name": "Moonstitch",
       "category": "Family",
       "description": "Native iOS bedtime story generator; profiles, illustrated stories, read-aloud, library",
@@ -568,7 +525,6 @@
     },
     {
       "id": "scamper",
-      "tail": "FV-043",
       "name": "Scamper",
       "category": "Family",
       "description": "Native iOS app for parents to find playgrounds and family-friendly places nearby",
@@ -581,7 +537,6 @@
     },
     {
       "id": "flapdoodle",
-      "tail": "FV-044",
       "name": "Flapdoodle",
       "category": "Family",
       "description": "Native iOS lift-the-flap picture books for toddlers; code-drawn art, offline",
@@ -594,7 +549,6 @@
     },
     {
       "id": "tuckaway-town",
-      "tail": "FV-045",
       "name": "Tuckaway Town",
       "category": "Family",
       "description": "Browser 3D toy-town driving game for small kids; grown-up play timer",
@@ -607,7 +561,6 @@
     },
     {
       "id": "syntrackr",
-      "tail": "FV-046",
       "name": "Syntrackr",
       "category": "Finance",
       "description": "Tax-loss harvesting platform; runs swaps without losing exposure",
@@ -620,7 +573,6 @@
     },
     {
       "id": "bloomberg-terminal",
-      "tail": "FV-047",
       "name": "Bloomberg Terminal",
       "category": "Finance",
       "description": "Self-hosted Bloomberg-style terminal; equities, options, crypto, futures, FX, macro",
@@ -633,7 +585,6 @@
     },
     {
       "id": "vantage",
-      "tail": "FV-048",
       "name": "Vantage",
       "category": "Finance",
       "description": "Financial intelligence platform; three-layer divergence index, Monte Carlo + regime switching",
@@ -646,7 +597,6 @@
     },
     {
       "id": "project-meridian",
-      "tail": "FV-049",
       "name": "Project Meridian",
       "category": "Finance",
       "description": "Scores, ranks and stress-tests an equity watchlist, builds a portfolio, retunes itself",
@@ -659,7 +609,6 @@
     },
     {
       "id": "tulip",
-      "tail": "FV-050",
       "name": "Tulip",
       "category": "Finance",
       "description": "Personal finance platform that prescribes where the next marginal dollar goes",
@@ -672,7 +621,6 @@
     },
     {
       "id": "touchstone",
-      "tail": "FV-051",
       "name": "Touchstone",
       "category": "Finance",
       "description": "Deterministic accounting-divergence detection on SEC EDGAR XBRL vs each filer's history",
@@ -685,7 +633,6 @@
     },
     {
       "id": "conduit",
-      "tail": "FV-052",
       "name": "Conduit",
       "category": "Finance",
       "description": "BYO-key market data client library with failover, quota accounting, symbology",
@@ -698,7 +645,6 @@
     },
     {
       "id": "sluice",
-      "tail": "FV-053",
       "name": "Sluice",
       "category": "Finance",
       "description": "Port of a broken global liquidity tracker to the standard stack",
@@ -711,7 +657,6 @@
     },
     {
       "id": "project-hype",
-      "tail": "FV-054",
       "name": "Project Hype",
       "category": "Finance",
       "description": "Live speculative FX dashboard; hype scoring, NLP catalysts, spike alerts",
@@ -724,7 +669,6 @@
     },
     {
       "id": "haul",
-      "tail": "FV-055",
       "name": "Haul",
       "category": "Food",
       "description": "Recipe in, needed items added to your shopping app cart (no checkout)",
@@ -737,7 +681,6 @@
     },
     {
       "id": "scoop-lab",
-      "tail": "FV-056",
       "name": "Scoop Lab",
       "category": "Food",
       "description": "(needs description)",
@@ -750,7 +693,6 @@
     },
     {
       "id": "mise",
-      "tail": "FV-057",
       "name": "Mise",
       "category": "Food",
       "description": "Cooking app; recipes from random ingredients, dinner from a fridge photo",
@@ -763,7 +705,6 @@
     },
     {
       "id": "fauna",
-      "tail": "FV-058",
       "name": "Fauna",
       "category": "Fun & Education",
       "description": "Exploration-first animal compendium on GBIF/IUCN/Wikidata",
@@ -776,7 +717,6 @@
     },
     {
       "id": "physica",
-      "tail": "FV-059",
       "name": "PHYSICA",
       "category": "Fun & Education",
       "description": "Interactive physics sandbox, Lab/Theoretical/Impossible tiers, confidence meter",
@@ -789,7 +729,6 @@
     },
     {
       "id": "asclepius",
-      "tail": "FV-060",
       "name": "ASCLEPIUS",
       "category": "Fun & Education",
       "description": "Sci-fi interactive 3D anatomy scanner; toggle systems, click any structure",
@@ -802,7 +741,6 @@
     },
     {
       "id": "inkling",
-      "tail": "FV-061",
       "name": "Inkling",
       "category": "Fun & Education",
       "description": "Consent-first behavioral game; six rounds, then a Big Five profile tied to what you did",
@@ -815,7 +753,6 @@
     },
     {
       "id": "brain-buffet",
-      "tail": "FV-062",
       "name": "Brain Buffet",
       "category": "Fun & Education",
       "description": "Personalized daily microlearning app; Flutter + Firebase",
@@ -828,7 +765,6 @@
     },
     {
       "id": "genesis",
-      "tail": "FV-063",
       "name": "Genesis",
       "category": "Fun & Education",
       "description": "Deterministic civilization simulation with CALIBRATED/ESTIMATED/INVENTED gate",
@@ -841,7 +777,6 @@
     },
     {
       "id": "tempo",
-      "tail": "FV-064",
       "name": "Tempo",
       "category": "Fun & Education",
       "description": "Chess coach that watches Chess.app and Lichess; Stockfish + Claude explanations",
@@ -854,7 +789,6 @@
     },
     {
       "id": "fingerling",
-      "tail": "FV-065",
       "name": "Fingerling",
       "category": "Fun & Education",
       "description": "Browser fish tank steered by your hand through a phone camera; MediaPipe",
@@ -867,7 +801,6 @@
     },
     {
       "id": "flatpack",
-      "tail": "FV-066",
       "name": "Flatpack",
       "category": "Fun & Education",
       "description": "Name anything and it builds itself from tens of thousands of 3D parts in one HTML file",
@@ -880,7 +813,6 @@
     },
     {
       "id": "quincunx",
-      "tail": "FV-067",
       "name": "Quincunx",
       "category": "Fun & Education",
       "description": "Browser 3D Galton board showing the Central Limit Theorem",
@@ -893,7 +825,6 @@
     },
     {
       "id": "fall-quarter",
-      "tail": "FV-068",
       "name": "Fall Quarter",
       "category": "Games",
       "description": "Louisiana Tech's Ruston campus as a multiplayer browser RPG",
@@ -906,7 +837,6 @@
     },
     {
       "id": "fray",
-      "tail": "FV-069",
       "name": "Fray",
       "category": "Games",
       "description": "Deterministic combat simulator with Factor[] provenance on every fight event",
@@ -919,7 +849,6 @@
     },
     {
       "id": "have-you-met",
-      "tail": "FV-070",
       "name": "Have You Met...?",
       "category": "Games",
       "description": "Pass-the-phone connection card game, offline-first PWA",
@@ -932,7 +861,6 @@
     },
     {
       "id": "kiln",
-      "tail": "FV-071",
       "name": "Kiln",
       "category": "Games",
       "description": "Describe a build, models race to build it in voxels; Minecraft RCON/.schem export",
@@ -945,7 +873,6 @@
     },
     {
       "id": "lantern",
-      "tail": "FV-072",
       "name": "Lantern",
       "category": "Games",
       "description": "Rules-authoritative solo tabletop RPG engine; LLM only narrates",
@@ -958,7 +885,6 @@
     },
     {
       "id": "runway",
-      "tail": "FV-073",
       "name": "Runway",
       "category": "Games",
       "description": "Native iOS runner satirizing the solo-founder arc",
@@ -971,7 +897,6 @@
     },
     {
       "id": "learner-s-permit",
-      "tail": "FV-074",
       "name": "Learner's Permit",
       "category": "Games",
       "description": "RL agent that learns to drive a free Mac racing game via an injected memory hook",
@@ -984,7 +909,6 @@
     },
     {
       "id": "mulligan-island",
-      "tail": "FV-075",
       "name": "Mulligan Island",
       "category": "Games",
       "description": "Nine-hole low-poly browser mini golf with its own ball physics and a solver bot",
@@ -997,7 +921,6 @@
     },
     {
       "id": "lowflight",
-      "tail": "FV-076",
       "name": "Lowflight",
       "category": "Games",
       "description": "Browser hovercraft combat racer; any city from OpenStreetMap",
@@ -1010,7 +933,6 @@
     },
     {
       "id": "rumpus",
-      "tail": "FV-077",
       "name": "Rumpus",
       "category": "Games",
       "description": "Browser game console with the phone as a motion remote",
@@ -1023,7 +945,6 @@
     },
     {
       "id": "hush-colossus",
-      "tail": "FV-078",
       "name": "Hush, Colossus",
       "category": "Games",
       "description": "3D browser adventure; climb moving stone giants and ring them to sleep",
@@ -1036,7 +957,6 @@
     },
     {
       "id": "proxy-war",
-      "tail": "FV-079",
       "name": "Proxy War",
       "category": "Games",
       "description": "AI models fight each other in headless 0 A.D.; logged, replayable, cost-scored",
@@ -1049,7 +969,6 @@
     },
     {
       "id": "skeleton-key",
-      "tail": "FV-080",
       "name": "Skeleton Key",
       "category": "Hardware",
       "description": "ESP32 keychain showing MRR/costs/signups; hold to talk, Claude Code picks it up",
@@ -1062,7 +981,6 @@
     },
     {
       "id": "latch",
-      "tail": "FV-081",
       "name": "Latch",
       "category": "Hardware",
       "description": "Tamper-evidence pod writing a hash-chained signed log, fully offline",
@@ -1075,7 +993,6 @@
     },
     {
       "id": "spotter",
-      "tail": "FV-082",
       "name": "Spotter",
       "category": "Health & Fitness",
       "description": "Passkey-login gym and body-weight tracker; progression engine that explains targets",
@@ -1088,7 +1005,6 @@
     },
     {
       "id": "sanguine",
-      "tail": "FV-083",
       "name": "Sanguine",
       "category": "Health & Fitness",
       "description": "Consumer lab-report reader; blood test PDF in, plain-English results and trends",
@@ -1101,7 +1017,6 @@
     },
     {
       "id": "gatesmart",
-      "tail": "FV-084",
       "name": "GateSmart",
       "category": "Horse Racing",
       "description": "AI-powered horse racing betting intelligence platform",
@@ -1114,7 +1029,6 @@
     },
     {
       "id": "furlong",
-      "tail": "FV-085",
       "name": "Furlong",
       "category": "Horse Racing",
       "description": "Racehorse buyer intelligence; Python ML on Keeneland/Fasig-Tipton data",
@@ -1127,7 +1041,6 @@
     },
     {
       "id": "tracksense",
-      "tail": "FV-086",
       "name": "TrackSense",
       "category": "Horse Racing",
       "description": "HISA compliance platform for thoroughbred tracks; identity, vet records, workouts",
@@ -1140,7 +1053,6 @@
     },
     {
       "id": "harrow",
-      "tail": "FV-087",
       "name": "Harrow",
       "category": "Horse Racing",
       "description": "Standardized racing surface measurement; versioned per-surface index, validation-gated",
@@ -1153,7 +1065,6 @@
     },
     {
       "id": "tote",
-      "tail": "FV-088",
       "name": "Tote",
       "category": "Horse Racing",
       "description": "Racing accounting platform; double-entry ledger, partnership-level purse splits",
@@ -1166,7 +1077,6 @@
     },
     {
       "id": "idip",
-      "tail": "FV-089",
       "name": "IDIP",
       "category": "Marketplaces",
       "description": "ID-scanning app for door staff; 50-state fraud+age check, ALLOW/REVIEW/DENY",
@@ -1179,7 +1089,6 @@
     },
     {
       "id": "seat-swap",
-      "tail": "FV-090",
       "name": "Seat Swap",
       "category": "Marketplaces",
       "description": "In-venue mid-event seat upgrade marketplace; venues + fans",
@@ -1192,7 +1101,6 @@
     },
     {
       "id": "neighbrd",
-      "tail": "FV-091",
       "name": "Neighbrd",
       "category": "Marketplaces",
       "description": "Personal CRM that surfaces who you're losing touch with by check-in cadence",
@@ -1205,7 +1113,6 @@
     },
     {
       "id": "drobe",
-      "tail": "FV-092",
       "name": "Drobe",
       "category": "Marketplaces",
       "description": "Social fashion / closet-sharing app",
@@ -1218,7 +1125,6 @@
     },
     {
       "id": "splice",
-      "tail": "FV-093",
       "name": "Splice",
       "category": "Media",
       "description": "Claude-driven video production: analyze, clean, cut as a HyperFrames timeline, render",
@@ -1231,7 +1137,6 @@
     },
     {
       "id": "page",
-      "tail": "FV-094",
       "name": "Page",
       "category": "Personal Agents",
       "description": "Personal agent you text; builds durable context, reaches out first",
@@ -1244,7 +1149,6 @@
     },
     {
       "id": "relay",
-      "tail": "FV-095",
       "name": "Relay",
       "category": "Personal Agents",
       "description": "Multi-model SMS front door; text ChatGPT/Claude/Perplexity through one number",
@@ -1257,7 +1161,6 @@
     },
     {
       "id": "ember",
-      "tail": "FV-096",
       "name": "Ember",
       "category": "Personal Agents",
       "description": "Voice assistant with a 3D face, run by Claude Code on the Mac; asks before acting",
@@ -1270,7 +1173,6 @@
     },
     {
       "id": "quire",
-      "tail": "FV-097",
       "name": "Quire",
       "category": "Publishing",
       "description": "AI-native publishing platform for indie authors; discoverability engine is the moat",
@@ -1283,7 +1185,6 @@
     },
     {
       "id": "canon",
-      "tail": "FV-098",
       "name": "Canon",
       "category": "Publishing",
       "description": "Fiction format where prose is compile-gated against a pinned deterministic simulation",
@@ -1296,7 +1197,6 @@
     },
     {
       "id": "fulcrum",
-      "tail": "FV-099",
       "name": "Fulcrum",
       "category": "Real Estate",
       "description": "Two-sided real estate intelligence predicting likely sellers, matching consented buyers",
@@ -1309,7 +1209,6 @@
     },
     {
       "id": "foyer",
-      "tail": "FV-100",
       "name": "Foyer",
       "category": "Real Estate",
       "description": "Phased renovation-brief engine with ranged local-cost estimates and a cost-data flywheel",
@@ -1322,7 +1221,6 @@
     },
     {
       "id": "plat",
-      "tail": "FV-101",
       "name": "Plat",
       "category": "Real Estate",
       "description": "Generative site planning; typologies auto-fill parcels under zoning with live yield",
@@ -1335,7 +1233,6 @@
     },
     {
       "id": "predicate",
-      "tail": "FV-102",
       "name": "Predicate",
       "category": "Regulatory",
       "description": "Drafts FDA 510(k) Summaries from openFDA records and scores them blind",
@@ -1348,7 +1245,6 @@
     },
     {
       "id": "enigma",
-      "tail": "FV-103",
       "name": "Enigma",
       "category": "Research",
       "description": "Clinical-trial contradiction engine; conflicts surviving an 8-dimension comparability gate",
@@ -1361,7 +1257,6 @@
     },
     {
       "id": "flume",
-      "tail": "FV-104",
       "name": "Flume",
       "category": "Research",
       "description": "Fluid-sim papers rerun in the browser; paper into a locked spec, solver, gated verdict",
@@ -1374,7 +1269,6 @@
     },
     {
       "id": "paradox",
-      "tail": "FV-105",
       "name": "Paradox",
       "category": "Research",
       "description": "Citation-verified registry of legal-architectural incompatibilities in seven shapes",
@@ -1387,7 +1281,6 @@
     },
     {
       "id": "quorum",
-      "tail": "FV-106",
       "name": "Quorum",
       "category": "Research",
       "description": "Accuracy-scored forecasting panel testing whether an outside signal beats operator judgment",
@@ -1400,7 +1293,6 @@
     },
     {
       "id": "levy",
-      "tail": "FV-107",
       "name": "Levy",
       "category": "Research",
       "description": "Deterministic claim adjudication for nonpayment disputes; INDETERMINATE a first-class output",
@@ -1413,7 +1305,6 @@
     },
     {
       "id": "trajectory",
-      "tail": "FV-108",
       "name": "Trajectory",
       "category": "Research",
       "description": "AI development scenario forecaster",
@@ -1426,7 +1317,6 @@
     },
     {
       "id": "ventris",
-      "tail": "FV-109",
       "name": "Ventris",
       "category": "Research",
       "description": "Persistent world where AI agents decipher a language and govern settlements",
@@ -1439,7 +1329,6 @@
     },
     {
       "id": "meno",
-      "tail": "FV-110",
       "name": "Meno",
       "category": "Research",
       "description": "Moves a fact from one LLM into another with a single rotation; swap lab, layer maps",
@@ -1452,7 +1341,6 @@
     },
     {
       "id": "wide-margin",
-      "tail": "FV-111",
       "name": "Wide Margin",
       "category": "Research",
       "description": "Private board of Lean 4 math problems for the agent fleet; sandboxed checker, human review",
@@ -1465,7 +1353,6 @@
     },
     {
       "id": "infiltr",
-      "tail": "FV-112",
       "name": "Infiltr",
       "category": "Security / OSINT",
       "description": "Python offensive-security platform wrapping pentest tools in one framework",
@@ -1478,7 +1365,6 @@
     },
     {
       "id": "tde-playbook",
-      "tail": "FV-113",
       "name": "TDE Playbook",
       "category": "Security / OSINT",
       "description": "Threat detection library; 821 ATT&CK-mapped rules, native queries for 10 SIEMs",
@@ -1491,7 +1377,6 @@
     },
     {
       "id": "vigil",
-      "tail": "FV-114",
       "name": "VIGIL",
       "category": "Security / OSINT",
       "description": "AI-native, SIEM-agnostic SOC platform; persistent deterministic attack-state narratives",
@@ -1504,7 +1389,6 @@
     },
     {
       "id": "scout",
-      "tail": "FV-115",
       "name": "Scout",
       "category": "Security / OSINT",
       "description": "Scope-gated OSINT investigation platform, authorization enforced not assumed",
@@ -1517,7 +1401,6 @@
     },
     {
       "id": "guardian",
-      "tail": "FV-116",
       "name": "Guardian",
       "category": "Security / OSINT",
       "description": "Child-safety detection kernel + NCMEC reporting; four surfaces",
@@ -1530,7 +1413,6 @@
     },
     {
       "id": "assay",
-      "tail": "FV-117",
       "name": "Assay",
       "category": "Security / OSINT",
       "description": "Cryptographic bill-of-materials engine ranking post-quantum migration urgency",
@@ -1543,7 +1425,6 @@
     },
     {
       "id": "warden",
-      "tail": "FV-118",
       "name": "Warden",
       "category": "Security / OSINT",
       "description": "AI SOC pipeline: logs to deterministic detection to RAG to analysis to dashboard",
@@ -1556,7 +1437,6 @@
     },
     {
       "id": "quarry",
-      "tail": "FV-119",
       "name": "Quarry",
       "category": "Security / OSINT",
       "description": "Autonomous bug-bounty engine; recon/report autonomous, active scan human-gated",
@@ -1569,7 +1449,6 @@
     },
     {
       "id": "probe",
-      "tail": "FV-120",
       "name": "Probe",
       "category": "Security / OSINT",
       "description": "Reverse-engineering / binary-analysis tool (MCP + CLI) scoped to authorized targets",
@@ -1582,7 +1461,6 @@
     },
     {
       "id": "craze",
-      "tail": "FV-121",
       "name": "Craze",
       "category": "Security / OSINT",
       "description": "From-scratch coverage-guided fuzzer; fork server, swarm + live dashboard",
@@ -1595,7 +1473,6 @@
     },
     {
       "id": "contrail",
-      "tail": "FV-122",
       "name": "Contrail",
       "category": "Security / OSINT",
       "description": "Acoustic geolocation from aircraft Doppler + public ADS-B; authorized-use only",
@@ -1608,7 +1485,6 @@
     },
     {
       "id": "reckoning",
-      "tail": "FV-123",
       "name": "Reckoning",
       "category": "Security / OSINT",
       "description": "Live world situation globe; per-country stress score with factors, replay, cyber tab",
@@ -1621,7 +1497,6 @@
     },
     {
       "id": "sifter",
-      "tail": "FV-124",
       "name": "Sifter",
       "category": "Security / OSINT",
       "description": "Verified OSS vuln finding; every finding gated by build+ASan reproduction",
@@ -1634,7 +1509,6 @@
     },
     {
       "id": "hive",
-      "tail": "FV-125",
       "name": "Hive",
       "category": "Sports & Analytics",
       "description": "Distributed bot orchestration platform; Redis-stream routing, seven-role swarm",
@@ -1647,7 +1521,6 @@
     },
     {
       "id": "icesight",
-      "tail": "FV-126",
       "name": "IceSight",
       "category": "Sports & Analytics",
       "description": "NHL analytics report generator; pre-game scouting and post-game debriefs, coach-editable",
@@ -1660,7 +1533,6 @@
     },
     {
       "id": "slip",
-      "tail": "FV-127",
       "name": "Slip",
       "category": "Sports & Analytics",
       "description": "Defensive boxing telemetry",
@@ -1673,7 +1545,6 @@
     },
     {
       "id": "cageside",
-      "tail": "FV-128",
       "name": "Cageside",
       "category": "Sports & Analytics",
       "description": "Counts strikes in fight footage from pose estimation + geometry; overlay, log, benchmark",
@@ -1686,7 +1557,6 @@
     },
     {
       "id": "shards-of-time",
-      "tail": "FV-129",
       "name": "Shards of Time",
       "category": "Stories",
       "description": "Mobile-first narrative anthology game; 13 modules, 942 nodes, content finished",
@@ -1699,7 +1569,6 @@
     },
     {
       "id": "the-unbroken",
-      "tail": "FV-130",
       "name": "The Unbroken",
       "category": "Stories",
       "description": "Epic fantasy series, nine Parts, seven volumes outlined; protagonist Will, age 6 to 33",
@@ -1712,7 +1581,6 @@
     },
     {
       "id": "recast",
-      "tail": "FV-131",
       "name": "Recast",
       "category": "Utilities",
       "description": "Any-to-any file converter; 71 formats, chains tools when no single one can convert",
@@ -1725,7 +1593,6 @@
     },
     {
       "id": "killjoy",
-      "tail": "FV-132",
       "name": "Killjoy",
       "category": "Utilities",
       "description": "macOS menu bar critter that closes Instagram tabs when you doomscroll",
@@ -1738,7 +1605,6 @@
     },
     {
       "id": "spaghettify",
-      "tail": "FV-133",
       "name": "Spaghettify",
       "category": "Utilities",
       "description": "Ghostty shader break timer; a ray-traced black hole swallows the screen",
@@ -1751,7 +1617,6 @@
     },
     {
       "id": "deja-view",
-      "tail": "FV-134",
       "name": "Deja View",
       "category": "Utilities",
       "description": "Mac app that finds duplicate photos, near-takes, long videos, blurry shots; on-device",
@@ -1764,7 +1629,6 @@
     },
     {
       "id": "familiar",
-      "tail": "FV-135",
       "name": "Familiar",
       "category": "Utilities",
       "description": "Mac desktop companion that prompts eye breaks; focus sessions, reminders",
@@ -1777,7 +1641,6 @@
     },
     {
       "id": "armada",
-      "tail": "FV-136",
       "name": "Armada",
       "category": "Uncategorized",
       "description": "Discipleship relationship management for Armada Discipleship (Dallas)",
@@ -1790,7 +1653,6 @@
     },
     {
       "id": "the-atlas",
-      "tail": "FV-137",
       "name": "The Atlas",
       "category": "Uncategorized",
       "description": "3D campus with 40 specialist residents",
@@ -1803,7 +1665,6 @@
     },
     {
       "id": "beza",
-      "tail": "FV-138",
       "name": "Beza",
       "category": "Uncategorized",
       "description": "Business with Amanda Brefach; creative studio with AI assistant Chandler",
@@ -1816,7 +1677,6 @@
     },
     {
       "id": "gridsense",
-      "tail": "FV-139",
       "name": "GridSense",
       "category": "Uncategorized",
       "description": "AI-data-center land radar scoring US counties",
@@ -1829,7 +1689,6 @@
     },
     {
       "id": "golden-egg",
-      "tail": "FV-140",
       "name": "Golden Egg",
       "category": "Uncategorized",
       "description": "Parallel-markets research tool",
@@ -1842,7 +1701,6 @@
     },
     {
       "id": "oncosignal",
-      "tail": "FV-141",
       "name": "OncoSignal",
       "category": "Uncategorized",
       "description": "Cancer research monitor",
@@ -1855,7 +1713,6 @@
     },
     {
       "id": "palisade",
-      "tail": "FV-142",
       "name": "Palisade",
       "category": "Uncategorized",
       "description": "Consumer privacy stack",
@@ -1868,7 +1725,6 @@
     },
     {
       "id": "survivor",
-      "tail": "FV-143",
       "name": "Survivor",
       "category": "Uncategorized",
       "description": "Survival-skills practice app",
@@ -1881,7 +1737,6 @@
     },
     {
       "id": "wanderlust",
-      "tail": "FV-144",
       "name": "Wanderlust",
       "category": "Uncategorized",
       "description": "Vacation planner",
@@ -1894,7 +1749,6 @@
     },
     {
       "id": "waymark",
-      "tail": "FV-145",
       "name": "Waymark",
       "category": "Uncategorized",
       "description": "Terrain-intelligence product (ranch-first); sensing + planning, driving removed",
@@ -1907,7 +1761,6 @@
     },
     {
       "id": "lens",
-      "tail": "FV-146",
       "name": "Lens",
       "category": "Uncategorized",
       "description": "Codebase knowledge-graph tool (Understand Anything clone)",
@@ -1920,7 +1773,6 @@
     },
     {
       "id": "whisper-number",
-      "tail": "FV-147",
       "name": "Whisper Number",
       "category": "Uncategorized",
       "description": "Kalshi prediction-market project",
@@ -1933,7 +1785,6 @@
     },
     {
       "id": "loupe",
-      "tail": "FV-148",
       "name": "Loupe",
       "category": "Uncategorized",
       "description": "Photo-library sorter build for Amanda",
@@ -1946,7 +1797,6 @@
     },
     {
       "id": "reel",
-      "tail": "FV-149",
       "name": "Reel",
       "category": "Uncategorized",
       "description": "Custom YouTube connector (remote MCP server)",
@@ -1959,7 +1809,6 @@
     },
     {
       "id": "claude-battery",
-      "tail": "FV-150",
       "name": "Claude Battery",
       "category": "Uncategorized",
       "description": "Swift menu bar app showing Claude Code quota as a battery",
@@ -1972,7 +1821,6 @@
     },
     {
       "id": "holdline",
-      "tail": "FV-151",
       "name": "Holdline",
       "category": "Uncategorized",
       "description": "Airline crew PBS bidding helper (QuickBid-style)",
@@ -1985,7 +1833,6 @@
     },
     {
       "id": "gantry",
-      "tail": "FV-152",
       "name": "Gantry",
       "category": "Uncategorized",
       "description": "Repo on disk — purpose not yet recorded",
@@ -1998,7 +1845,6 @@
     },
     {
       "id": "mentat",
-      "tail": "FV-153",
       "name": "Mentat",
       "category": "Uncategorized",
       "description": "Repo on disk — purpose not yet recorded",
@@ -2011,7 +1857,6 @@
     },
     {
       "id": "ultronview",
-      "tail": "FV-154",
       "name": "Ultronview",
       "category": "Uncategorized",
       "description": "Repo on disk — purpose not yet recorded",
@@ -2024,7 +1869,6 @@
     },
     {
       "id": "vault",
-      "tail": "FV-155",
       "name": "Vault",
       "category": "Uncategorized",
       "description": "Placeholder: 120 mini-apps under one account",

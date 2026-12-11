@@ -1,53 +1,53 @@
-# Hangar ✈
+# Hangar
 
-The flight line for the Foti Ventures project fleet. One local page that shows **every project** — its status, what it does, and its repo — and **launches it on your machine in one click**.
+One local page that shows **every Foti Ventures project**: its status, what it does, and its repo. It also **runs any project on your machine in one click**.
 
-A hosted web page can't start a dev server on your Mac. Hangar can, because it runs a small local server (Fastify) that boots each project's dev command in its repo folder and tells the UI where it's serving. That's what makes **Launch** real instead of a dead link.
+A hosted web page can't start a dev server on your Mac. Hangar can, because it runs a small local server (Fastify) that starts each project's dev command in its repo folder and tells the page where it's serving.
 
 ## What it shows
 
-- **Fleet board** grouped into bays (categories), each project with a tail number, status light, description, and repo placard.
-- **Status**, read from `projects.json` and live process state:
-  - **In Service** (`live`) — shipped / deployed
-  - **Flight Ready** (`active`) — repo on disk, launchable
-  - **On The Drawing Board** (`idea`) — no repo yet, nothing to launch
-  - **Airborne** — dev server currently running (detected live)
-- **Repo truth from disk.** Projects whose repo folder isn't found are flagged, so gaps are visible both ways: list entries with no repo, and repos with no entry.
+- **Every project** grouped by category, with its status, description, and repo.
+- **Status**, from `projects.json` plus live process state:
+  - **Live** (`live`): shipped or deployed
+  - **Ready** (`active`): repo on disk, can run
+  - **Idea** (`idea`): no repo yet, nothing to run
+  - **Running**: dev server is up right now
+- **Repo status read from disk.** Projects whose repo folder isn't found are flagged, so gaps show both ways: list entries with no repo, and repos with no entry.
 
-## Actions per project
+## Card buttons
 
 | Button | What it does |
 |---|---|
-| **Launch** | Boots the dev command (`pnpm dev` by default) in the repo folder |
-| **Open** | Opens the running app in a browser tab (port auto-detected, or set in Edit) |
-| **Cockpit** | Opens the repo folder in your editor (`code` by default) |
-| **Repo** | Opens the project on GitHub |
-| **Shut Down** | Stops the dev server and its child processes |
-| **Edit** | Set status, port, dev command, or a note — saved straight to `projects.json` |
+| **Run** | Starts the dev command (`pnpm dev` by default) in the repo folder |
+| **Open** | Opens the running app in a new tab (port detected automatically, or set with Edit) |
+| **Editor** | Opens the repo folder in your editor (`code` by default) |
+| **GitHub** | Opens the repo on GitHub |
+| **Stop** | Stops the dev server and everything it started |
+| **Logs** | Shows the dev server's output |
+| **Edit** | Change status, port, dev command, or note. Saves to `projects.json` |
 
-## Run it
+## Install
 
 ```bash
 pnpm install
-pnpm dev          # or: pnpm start
-# → http://localhost:7777
-```
-
-## Keep it running (no terminal needed)
-
-```bash
 pnpm app:install
 ```
 
-This builds **Hangar.app** (needs Xcode's command line tools for `swiftc`), installs it to `~/Applications`, and starts it. It lives in the menu bar as ✈︎, runs the server, restarts it if it crashes, and opens at login.
+`app:install` builds **Hangar.app**, installs it to `~/Applications`, and starts it. It lives in the menu bar as ✈︎, runs the server, restarts it if it crashes, and opens at login. The page is at **http://localhost:7777**.
 
-The ✈︎ menu shows how many projects are airborne, opens the flight line, launches any project with a repo (grouped by bay), and opens or shuts down running ones. It also has Restart Server, Open Logs, Open At Login, and Quit Hangar.
+The server runs in watch mode, so it restarts itself when Hangar's code changes, and the page reloads to match. If the server is ever down, the page shows a **Start Hangar** link. That link (and `hangar://open` from anywhere) launches Hangar.app and starts the server.
 
-The first time, macOS asks whether Hangar can access your Documents folder. Click **Allow**: your repos live there, and the projects Hangar launches inherit that permission.
+The ✈︎ menu shows how many projects are running, opens Hangar, runs any project with a repo (grouped by category), and opens or stops running ones. It also has Restart Server, Open Logs, Open At Login, and Quit Hangar.
 
-Why an app instead of a launchd agent: macOS blocks background agents from reading `~/Documents`, so an agent can't start the server or your projects. An app gets a one-time permission prompt instead.
+The first time, macOS asks whether Hangar can access your Documents folder. Click **Allow**. Your repos live there, and the projects Hangar runs inherit that permission.
 
-Run `app:install` from your normal terminal. It bakes in that shell's `PATH`, so projects Hangar launches find `pnpm` and `node` the same way you do. Re-run it after changing your Node setup. Logs live in `~/Library/Logs/Hangar/hangar.log`.
+Why an app instead of a background service: macOS blocks background services from reading `~/Documents`. An app gets a one-time permission prompt instead.
+
+With Xcode's command line tools installed (`swiftc`), you get the menu bar app. Without them, `app:install` builds an AppleScript version that keeps the server running and opens at login, but has no menu bar icon.
+
+Run `app:install` from your normal terminal. It saves that shell's `PATH` so projects Hangar runs find `pnpm` and `node` the same way you do. Re-run it after changing your Node setup. Logs are in `~/Library/Logs/Hangar/hangar.log`, and the install output is in `build/install.log`.
+
+To work on Hangar itself without the app: `pnpm dev`.
 
 ## Configure
 
@@ -63,12 +63,12 @@ Edit the `config` block at the top of `projects.json`:
 }
 ```
 
-- **editor** — `code` for VS Code, `cursor` for Cursor, or `open -a "Some App"`.
-- **defaultDevCommand** — per-project override available via **Edit** (e.g. a Python app → `uvicorn main:app --reload`).
+- **editor**: `code` for VS Code, `cursor` for Cursor, or `open -a "Some App"`.
+- **defaultDevCommand**: override per project with Edit (for example, a Python app → `uvicorn main:app --reload`).
 
-## Regenerate the fleet list
+## Update the project list
 
-`projects.json` is the source of truth and is version-controlled. The master list lives in `scripts/seed.mjs`; re-run it to add/rename projects. It **preserves** per-project overrides you've saved (status, port, dev command, note):
+`projects.json` is the source of truth and is version-controlled. The master list lives in `scripts/seed.mjs`. Re-run it to add or rename projects. It **keeps** the per-project changes you've saved (status, port, dev command, note):
 
 ```bash
 pnpm seed
@@ -76,4 +76,4 @@ pnpm seed
 
 ## Stack
 
-TypeScript · Fastify · tsx. No database — state is one committed JSON file. Local-only; binds to `127.0.0.1`.
+TypeScript, Fastify, tsx, and a small Swift menu bar app. No database: state is one committed JSON file. Local only; the server listens on `127.0.0.1`.

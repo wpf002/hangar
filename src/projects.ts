@@ -15,7 +15,6 @@ export interface Config {
 
 export interface Project {
   id: string;
-  tail: string;
   name: string;
   category: string;
   description: string;

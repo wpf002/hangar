@@ -1,11 +1,11 @@
 import { spawn, ChildProcess } from "node:child_process";
 
-export type FlightState = "spinning-up" | "airborne" | "stopped" | "error";
+export type RunState = "starting" | "running" | "stopped" | "error";
 
-interface Flight {
+interface Run {
   id: string;
   child: ChildProcess;
-  state: FlightState;
+  state: RunState;
   port: number | null;
   url: string | null;
   startedAt: number;
@@ -13,104 +13,103 @@ interface Flight {
   exitCode: number | null;
 }
 
-const flights = new Map<string, Flight>();
+const runs = new Map<string, Run>();
 const MAX_LOG_LINES = 300;
 
 const PORT_RE = /(?:https?:\/\/)?(?:localhost|127\.0\.0\.1|0\.0\.0\.0)[:\s]+(\d{2,5})/i;
 const PORT_WORD_RE = /\bport[:\s]+(\d{2,5})/i;
 
-function pushLog(f: Flight, chunk: string) {
+function pushLog(r: Run, chunk: string) {
   for (const raw of chunk.split("\n")) {
     const line = raw.replace(/\x1B\[[0-9;]*[A-Za-z]/g, "").trimEnd(); // strip ANSI
     if (!line) continue;
-    f.logs.push(line);
-    if (f.logs.length > MAX_LOG_LINES) f.logs.shift();
-    if (!f.port) {
+    r.logs.push(line);
+    if (r.logs.length > MAX_LOG_LINES) r.logs.shift();
+    if (!r.port) {
       const m = line.match(PORT_RE) || line.match(PORT_WORD_RE);
       if (m) {
-        f.port = Number(m[1]);
-        f.url = `http://localhost:${f.port}`;
-        f.state = "airborne";
+        r.port = Number(m[1]);
+        r.url = `http://localhost:${r.port}`;
+        r.state = "running";
       }
     }
   }
 }
 
 /**
- * Boot a project's dev server. `knownPort` (from projects.json) is used as the
- * URL immediately if set; otherwise we sniff the port from the process output.
+ * Start a project's dev server. `knownPort` (from projects.json) is used as the
+ * URL immediately if set; otherwise the port is read from the process output.
  */
-export function launch(id: string, cwd: string, command: string, knownPort: number | null): Flight {
-  const existing = flights.get(id);
-  if (existing && (existing.state === "airborne" || existing.state === "spinning-up")) {
+export function launch(id: string, cwd: string, command: string, knownPort: number | null): Run {
+  const existing = runs.get(id);
+  if (existing && (existing.state === "running" || existing.state === "starting")) {
     return existing;
   }
 
-  // Run through a login shell so pnpm/npm/node on PATH resolve as in Terminal.
   const child = spawn(command, {
     cwd,
     shell: true,
-    detached: true, // own process group, so we can kill the whole tree
+    detached: true, // own process group, so the whole tree can be stopped
     env: { ...process.env, FORCE_COLOR: "0" }
   });
 
-  const f: Flight = {
+  const r: Run = {
     id,
     child,
-    state: "spinning-up",
+    state: "starting",
     port: knownPort ?? null,
     url: knownPort ? `http://localhost:${knownPort}` : null,
     startedAt: Date.now(),
     logs: [],
     exitCode: null
   };
-  flights.set(id, f);
+  runs.set(id, r);
 
-  child.stdout?.on("data", (d) => pushLog(f, d.toString()));
-  child.stderr?.on("data", (d) => pushLog(f, d.toString()));
+  child.stdout?.on("data", (d) => pushLog(r, d.toString()));
+  child.stderr?.on("data", (d) => pushLog(r, d.toString()));
   child.on("error", (e) => {
-    f.state = "error";
-    f.logs.push(`[hangar] launch error: ${e.message}`);
+    r.state = "error";
+    r.logs.push(`[hangar] couldn't start: ${e.message}`);
   });
   child.on("exit", (code) => {
-    f.exitCode = code ?? null;
-    // If it exited quickly without ever serving, surface it as an error.
-    f.state = f.state === "airborne" ? "stopped" : code && code !== 0 ? "error" : "stopped";
+    r.exitCode = code ?? null;
+    // If it exited without ever serving, surface it as an error.
+    r.state = r.state === "running" ? "stopped" : code && code !== 0 ? "error" : "stopped";
   });
 
-  // If a known port was supplied, assume airborne shortly after boot even if
-  // the process is quiet (some servers log nothing parseable).
+  // With a known port, treat it as running shortly after start even if the
+  // process prints nothing the port sniffer recognizes.
   if (knownPort) {
     setTimeout(() => {
-      if (f.state === "spinning-up" && f.exitCode === null) f.state = "airborne";
+      if (r.state === "starting" && r.exitCode === null) r.state = "running";
     }, 2500);
   }
 
-  return f;
+  return r;
 }
 
 export function stop(id: string): boolean {
-  const f = flights.get(id);
-  if (!f || !f.child.pid) return false;
+  const r = runs.get(id);
+  if (!r || !r.child.pid) return false;
   try {
-    process.kill(-f.child.pid, "SIGTERM"); // kill the whole group
+    process.kill(-r.child.pid, "SIGTERM"); // the whole process group
   } catch {
-    try { f.child.kill("SIGTERM"); } catch { /* already gone */ }
+    try { r.child.kill("SIGTERM"); } catch { /* already gone */ }
   }
-  f.state = "stopped";
+  r.state = "stopped";
   return true;
 }
 
 export function status(id: string) {
-  const f = flights.get(id);
-  if (!f) return { state: "stopped" as FlightState, port: null, url: null, exitCode: null, startedAt: null };
-  return { state: f.state, port: f.port, url: f.url, exitCode: f.exitCode, startedAt: f.startedAt };
+  const r = runs.get(id);
+  if (!r) return { state: "stopped" as RunState, port: null, url: null, exitCode: null, startedAt: null };
+  return { state: r.state, port: r.port, url: r.url, exitCode: r.exitCode, startedAt: r.startedAt };
 }
 
 export function logs(id: string): string[] {
-  return flights.get(id)?.logs ?? [];
+  return runs.get(id)?.logs ?? [];
 }
 
 export function stopAll(): void {
-  for (const id of flights.keys()) stop(id);
+  for (const id of runs.keys()) stop(id);
 }

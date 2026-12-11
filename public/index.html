@@ -3,55 +3,55 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Hangar · Foti Ventures Flight Line</title>
+<title>Hangar · Foti Ventures</title>
 <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 <div class="scanlines"></div>
 
-<header class="tower">
-  <div class="tower-main">
-    <div class="wordmark"><span class="plane">✈</span><span class="wm-name">HANGAR</span></div>
-    <div class="tower-sub">Foti Ventures · Flight Line</div>
-    <div class="tower-spacer"></div>
-    <div class="tower-right">
-      <div class="conn" id="conn"><span class="conn-dot"></span><span id="connText">Linking…</span></div>
+<header class="top">
+  <div class="top-main">
+    <div class="wordmark"><span class="mark">✈</span><span class="wm-name">HANGAR</span></div>
+    <div class="top-sub">Foti Ventures · Projects</div>
+    <div class="top-spacer"></div>
+    <div class="top-right">
+      <div class="conn" id="conn"><span class="conn-dot"></span><span id="connText">Connecting…</span></div>
       <div class="clock mono" id="clock">--:--:--</div>
-      <button class="ghost-btn" id="howBtn">Flight Rules</button>
+      <button class="ghost-btn" id="howBtn">Help</button>
     </div>
   </div>
-  <div class="runway"></div>
-  <div class="gauges" id="gauges"></div>
+  <div class="stripe"></div>
+  <div class="counts" id="counts"></div>
   <div class="control-bar">
     <div class="search-wrap">
       <span class="search-ico">⌕</span>
-      <input id="q" placeholder="Search the fleet — name, mission, repo…" autocomplete="off" />
+      <input id="q" placeholder="Search projects, descriptions, repos…" autocomplete="off" />
     </div>
     <select id="catSel" class="sel"></select>
-    <button class="chip" id="groupBtn" data-on="1">Bays: On</button>
+    <button class="chip" id="groupBtn">Group: Category</button>
   </div>
 </header>
 
-<main id="main"><div class="booting">Rolling the fleet out of the hangar…</div></main>
+<main id="main"><div class="booting">Loading projects…</div></main>
 
 <footer>
-  Reads your fleet from <span class="mono">projects.json</span> · launches on <span class="mono">localhost</span> via the Hangar server.
+  Projects come from <span class="mono">projects.json</span> and run on <span class="mono">localhost</span> through the Hangar server.
   Base <span class="mono" id="footBase">—</span>
 </footer>
 
 <div class="modal-bk" id="howBk">
   <div class="modal">
-    <h3>Flight Rules — how launching works</h3>
-    <p>Hangar runs a small server on this Mac. That's what makes one-click launch real — a web page alone can't start a server on your machine, but this app can.</p>
+    <h3>How Hangar Works</h3>
+    <p>Hangar runs a small server on this Mac. That's what lets it start your projects: a web page alone can't start a server on your machine.</p>
     <ul>
-      <li><b class="c-amber">Launch</b> — boots the project's dev command (<span class="mono">pnpm dev</span> by default) in its repo folder. The card goes <b class="c-green">Airborne</b> once it's up.</li>
-      <li><b class="c-cyan">Open</b> — opens the running app in a browser tab. Lights up once Hangar detects the port (or set one in Edit).</li>
-      <li><b class="c-cyan">Cockpit</b> — opens the repo folder in your editor (<span class="mono">code</span>; change it in <span class="mono">projects.json</span> → config.editor).</li>
-      <li><b>Repo</b> — opens the project on GitHub.</li>
-      <li><b class="c-red">Shut Down</b> — stops the dev server and everything it spawned.</li>
+      <li><b class="c-amber">Run</b> starts the project's dev command (<span class="mono">pnpm dev</span> by default) in its repo folder. The card shows <b class="c-green">Running</b> once it's up.</li>
+      <li><b class="c-cyan">Open</b> opens the running app in a new tab. It appears once Hangar finds the port, or set one with Edit.</li>
+      <li><b>Editor</b> opens the repo folder in your editor (<span class="mono">code</span> by default; change <span class="mono">config.editor</span> in <span class="mono">projects.json</span>).</li>
+      <li><b>GitHub</b> opens the repo on GitHub.</li>
+      <li><b class="c-red">Stop</b> stops the dev server and everything it started.</li>
     </ul>
-    <p>Projects with no repo on disk sit on the <b class="c-amber">drawing board</b> — nothing to launch yet. Edit any card to set its status, port, dev command, or a note; changes save straight to <span class="mono">projects.json</span>, so they're version-controlled, not stuck in a browser.</p>
-    <button class="prime-btn" id="howClose">Copy That</button>
+    <p>Projects with no repo on disk are marked <b class="c-amber">Idea</b>. There's nothing to run yet. Use Edit on any card to change its status, port, dev command, or note. Changes save to <span class="mono">projects.json</span>.</p>
+    <button class="prime-btn" id="howClose">Got It</button>
   </div>
 </div>
 
@@ -60,9 +60,9 @@
     <h3 id="editTitle">Edit</h3>
     <label class="fld">Status
       <select id="eStatus" class="sel wide">
-        <option value="live">In Service (live)</option>
-        <option value="active">Flight Ready (active)</option>
-        <option value="idea">On The Drawing Board (idea)</option>
+        <option value="live">Live</option>
+        <option value="active">Ready</option>
+        <option value="idea">Idea</option>
       </select>
     </label>
     <label class="fld">Local Port <input id="ePort" class="in" placeholder="e.g. 3000" inputmode="numeric" /></label>
@@ -70,7 +70,7 @@
     <label class="fld">Note <input id="eNote" class="in" placeholder="optional" /></label>
     <div class="modal-actions">
       <button class="ghost-btn" id="editCancel">Cancel</button>
-      <button class="prime-btn" id="editSave">Save To File</button>
+      <button class="prime-btn" id="editSave">Save</button>
     </div>
   </div>
 </div>

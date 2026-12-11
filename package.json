@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Local flight line for the Foti Ventures project fleet — see every project, its status and repo, and launch it on your machine in one click.",
+  "description": "Local dashboard for every Foti Ventures project — see each project's status and repo, and run it on your machine in one click.",
   "packageManager": "pnpm@9.0.0",
   "engines": { "node": ">=20" },
   "scripts": {

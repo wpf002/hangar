@@ -3,7 +3,6 @@
 #   install    run Hangar in the background from login (launchd), restart it if it crashes
 #   uninstall  remove the background service
 #   start | stop | restart | status | logs | open
-#   menubar    install the SwiftBar menu bar plugin
 set -uo pipefail
 
 LABEL="com.fotiventures.hangar"
@@ -15,7 +14,7 @@ LOG="$LOGDIR/hangar.log"
 DOMAIN="gui/$(id -u)"
 URL="http://localhost:$PORT"
 
-say() { printf '  ✈  %s\n' "$*"; }
+say() { printf '  %s\n' "$*"; }
 die() { printf '  ✖  %s\n' "$*" >&2; exit 1; }
 esc() { printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
 
@@ -63,7 +62,7 @@ cmd_install() {
   loaded && launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null
   launchctl bootstrap "$DOMAIN" "$PLIST" || die "launchctl couldn't load $PLIST"
   if wait_up; then
-    say "Hangar is on the flight line → $URL"
+    say "Hangar is running → $URL"
     say "It starts at login and restarts itself if it crashes."
   else
     say "Service loaded but not answering yet. Check: $0 logs"
@@ -85,7 +84,7 @@ cmd_start() {
 
 cmd_stop() {
   loaded && launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null
-  say "Hangar stopped. Any projects it launched were shut down with it."
+  say "Hangar stopped. Any projects it started were stopped with it."
 }
 
 cmd_restart() {
@@ -104,19 +103,6 @@ cmd_status() {
 
 cmd_logs() { mkdir -p "$LOGDIR"; touch "$LOG"; tail -n 80 -f "$LOG"; }
 
-cmd_menubar() {
-  local dir out
-  dir="$(defaults read com.ameba.SwiftBar PluginDirectory 2>/dev/null || true)"
-  [ -n "$dir" ] || die "SwiftBar isn't set up yet. Run: brew install --cask swiftbar — open SwiftBar once, pick a plugin folder, then run this again."
-  dir="${dir/#\~/$HOME}"
-  mkdir -p "$dir"
-  out="$dir/hangar.5s.sh"
-  sed -e "s|__REPO__|$REPO|g" -e "s|__PORT__|$PORT|g" "$REPO/scripts/swiftbar/hangar.plugin.sh" > "$out"
-  chmod +x "$out"
-  open -g "swiftbar://refreshallplugins" 2>/dev/null || true
-  say "Menu bar plugin installed → $out"
-}
-
 case "${1:-}" in
   install)   cmd_install ;;
   uninstall) cmd_uninstall ;;
@@ -126,6 +112,5 @@ case "${1:-}" in
   status)    cmd_status ;;
   logs)      cmd_logs ;;
   open)      open "$URL" ;;
-  menubar)   cmd_menubar ;;
-  *) echo "usage: $0 {install|uninstall|start|stop|restart|status|logs|open|menubar}"; exit 1 ;;
+  *) echo "usage: $0 {install|uninstall|start|stop|restart|status|logs|open}"; exit 1 ;;
 esac

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Builds Hangar.app, installs it to ~/Applications, and starts it.
 #
-#   With Xcode command line tools (swiftc): native menu bar app — ✈︎ menu with
-#   launch/shut down, keeps the server running, opens at login.
+#   With Xcode command line tools (swiftc): native menu bar app — ✈︎ menu to
+#   run/stop projects, keeps the server running, opens at login.
 #   Without them: an AppleScript app (osacompile ships with every Mac) that keeps
 #   the server running and opens at login. No menu bar icon.
 #
@@ -25,7 +25,7 @@ mkdir -p "$BUILD"
 exec > >(tee "$BUILD/install.log") 2>&1
 echo "hangar app:install — $(date)"
 
-say() { printf '  ✈  %s\n' "$*"; }
+say() { printf '  %s\n' "$*"; }
 die() { printf '  ✖  %s\n' "$*"; exit 1; }
 
 # 1. Retire the old launchd agent first, whatever else happens.
@@ -33,7 +33,7 @@ die() { printf '  ✖  %s\n' "$*"; exit 1; }
 bash "$REPO/scripts/hangarctl.sh" uninstall >/dev/null 2>&1 || true
 say "Old background service removed."
 
-# 2. Preflight.
+# 2. Checks.
 NODE="$(command -v node)" || die "node isn't on your PATH."
 [ -e "$REPO/node_modules/.bin/tsx" ] || die "Dependencies missing. Run: pnpm install"
 # Resolve tsx's real JavaScript entry. node_modules/.bin/tsx is a shell shim under
@@ -81,11 +81,16 @@ EOF
   <key>CFBundleDisplayName</key><string>$NAME</string>
   <key>CFBundleExecutable</key><string>$NAME</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.2.0</string>
-  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleShortVersionString</key><string>0.3.0</string>
+  <key>CFBundleVersion</key><string>3</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>NSDocumentsFolderUsageDescription</key><string>Hangar runs your projects from ~/Documents/GitHub.</string>
+  <key>CFBundleURLTypes</key>
+  <array><dict>
+    <key>CFBundleURLName</key><string>$BUNDLE_ID</string>
+    <key>CFBundleURLSchemes</key><array><string>hangar</string></array>
+  </dict></array>
   <key>NSAppTransportSecurity</key>
   <dict><key>NSAllowsLocalNetworking</key><true/></dict>
 </dict>
@@ -155,6 +160,8 @@ pkill -x "applet" -f "$DEST" >/dev/null 2>&1 || true
 mkdir -p "$DEST_DIR"
 rm -rf "$DEST"
 cp -R "$APP" "$DEST" || die "Couldn't copy the app to $DEST_DIR."
+LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+[ -x "$LSREG" ] && "$LSREG" -f "$DEST" >/dev/null 2>&1 || true  # registers hangar:// links
 open "$DEST" || die "Couldn't open $DEST."
 
 # 5. Login item for the AppleScript version (the menu bar app registers itself).
