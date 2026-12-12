@@ -49,7 +49,7 @@ app.get("/api/state", async () => {
     withRepo: projects.filter((p) => p.repoExists).length,
     running: projects.filter((p) => p.run.state === "running" || p.run.state === "starting").length
   };
-  return { boot: BOOT, config: cfg, projects, counts };
+  return { boot: BOOT, config: { ...cfg, githubBase: db.baseDir(cfg) }, projects, counts };
 });
 
 /** Start a project's dev server on this machine. */
@@ -118,6 +118,7 @@ app.patch<{ Params: { id: string }; Body: Partial<db.Project> }>("/api/project/:
   if ("port" in b) p.port = b.port ? Number(b.port) : null;
   if ("devCommand" in b) p.devCommand = b.devCommand ? String(b.devCommand) : null;
   if ("note" in b) p.note = String(b.note ?? "");
+  if ("demo" in b) p.demo = b.demo && /^https:\/\//.test(String(b.demo)) ? String(b.demo) : null;
   db.save(store);
   return { ok: true, project: p };
 });

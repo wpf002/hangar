@@ -5,7 +5,9 @@
   "type": "module",
   "description": "Local dashboard for every Foti Ventures project — see each project's status and repo, and run it on your machine in one click.",
   "packageManager": "pnpm@9.0.0",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
@@ -13,7 +15,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "seed": "node scripts/seed.mjs",
     "app:install": "bash scripts/build-app.sh",
-    "service:uninstall": "bash scripts/hangarctl.sh uninstall"
+    "service:uninstall": "bash scripts/hangarctl.sh uninstall",
+    "clone": "node scripts/clone-all.mjs"
   },
   "dependencies": {
     "@fastify/static": "^7.0.4",

@@ -140,6 +140,7 @@ function cardHTML(p) {
     }
     actions += `<button class="act ghost" data-editor="${p.id}">Editor</button>`;
   }
+  if (p.demo) actions += `<button class="act ghost" data-repo="${esc(p.demo)}">Demo</button>`;
   if (p.githubUrl) actions += `<button class="act ghost" data-repo="${p.githubUrl}">GitHub</button>`;
   if (p.repoExists) actions += `<button class="act ghost" data-logs="${p.id}">Logs</button>`;
 
@@ -246,6 +247,7 @@ function openEdit(id) {
   el("ePort").value = p.port || "";
   el("eCmd").value = p.devCommand || "";
   el("eNote").value = p.note || "";
+  el("eDemo").value = p.demo || "";
   el("editBk").classList.add("open");
 }
 async function saveEdit() {
@@ -253,7 +255,8 @@ async function saveEdit() {
     status: el("eStatus").value,
     port: el("ePort").value.trim(),
     devCommand: el("eCmd").value.trim(),
-    note: el("eNote").value.trim()
+    note: el("eNote").value.trim(),
+    demo: el("eDemo").value.trim()
   };
   try {
     await api(`/api/project/${editId}`, {

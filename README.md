@@ -49,6 +49,28 @@ Run `app:install` from your normal terminal. It saves that shell's `PATH` so pro
 
 To work on Hangar itself without the app: `pnpm dev`.
 
+## Share Hangar With Someone
+
+Hangar runs projects from the repos on the Mac it's installed on. To let someone else run your projects, they install Hangar on their Mac and clone your repos there.
+
+**You (once per person):** give them access to your private repos. The easiest way is a GitHub organization: create one, move the repos into it, and add them to a team. You can also invite them per repo in each repo's Settings → Collaborators. Public repos need nothing.
+
+**Them (once):**
+
+1. Install Node 20+, pnpm (`npm i -g pnpm`), git, and VS Code. For the menu bar app, also install Xcode's command line tools (`xcode-select --install`).
+2. Sign in to GitHub on their Mac so git can reach private repos. GitHub Desktop's sign-in works, or `gh auth login`.
+3. Clone Hangar and set it up:
+
+```bash
+mkdir -p ~/Documents/GitHub && cd ~/Documents/GitHub
+git clone https://github.com/wpf002/hangar.git && cd hangar
+pnpm install
+pnpm clone          # clones every project repo they have access to into ~/Documents/GitHub
+pnpm app:install    # builds Hangar.app and starts it
+```
+
+`pnpm clone` lists any repo it couldn't reach. Most projects also need their own `.env` file (API keys, database URLs). Those aren't in git, so send them separately, and send the secrets themselves through a password manager, never in chat or email.
+
 ## Configure
 
 Edit the `config` block at the top of `projects.json`:

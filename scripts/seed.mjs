@@ -1,6 +1,6 @@
 // Regenerates projects.json from the master project list.
 // Run:  node scripts/seed.mjs   (or: pnpm seed)
-// Safe to re-run: it preserves per-project overrides (status, port, devCommand, note)
+// Safe to re-run: it preserves per-project overrides (status, port, devCommand, note, demo)
 // already saved in projects.json.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -10,7 +10,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "..", "projects.json");
 
 const CONFIG = {
-  githubBase: "/Users/willfoti/Documents/GitHub",
+  githubBase: "~/Documents/GitHub", // "~" = whoever runs Hangar
   githubUser: "wpf002",
   editor: "code",              // swap to "cursor" if you use Cursor
   defaultDevCommand: "pnpm dev",
@@ -201,7 +201,8 @@ const projects = DATA.map(([name, category, description, repo, github, status]) 
     status: o.status || status,
     devCommand: o.devCommand || null, // null => config.defaultDevCommand
     port: o.port || null,
-    note: o.note || ""
+    note: o.note || "",
+    demo: o.demo || null // hosted demo URL people can open without Hangar
   };
 });
 

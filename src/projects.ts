@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -24,6 +25,8 @@ export interface Project {
   devCommand: string | null;
   port: number | null;
   note: string;
+  /** Hosted demo URL (Railway), opened by anyone without Hangar. */
+  demo?: string | null;
 }
 
 export interface Store {
@@ -39,9 +42,20 @@ export function save(store: Store): void {
   writeFileSync(FILE, JSON.stringify(store, null, 2) + "\n");
 }
 
+/**
+ * The folder that holds the repos on this Mac. HANGAR_BASE wins; "~" means the
+ * current user's home, so the same projects.json works on anyone's machine.
+ */
+export function baseDir(cfg: Config): string {
+  const raw = process.env.HANGAR_BASE || cfg.githubBase || "~/Documents/GitHub";
+  const expanded = raw.replace(/^~(?=$|\/)/, homedir());
+  // An absolute path from someone else's Mac (say /Users/willfoti/...) falls back to this user's folder.
+  return existsSync(expanded) ? expanded : join(homedir(), "Documents", "GitHub");
+}
+
 /** Absolute path to a project's repo on disk, or null if it has no repo. */
 export function repoPath(cfg: Config, p: Project): string | null {
-  return p.repo ? join(cfg.githubBase, p.repo) : null;
+  return p.repo ? join(baseDir(cfg), p.repo) : null;
 }
 
 export function repoExists(cfg: Config, p: Project): boolean {
