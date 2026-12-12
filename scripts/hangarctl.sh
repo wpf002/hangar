@@ -72,6 +72,8 @@ cmd_install() {
 cmd_uninstall() {
   loaded && launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null
   rm -f "$PLIST"
+  launchctl bootout "$DOMAIN/$LABEL.keeper" >/dev/null 2>&1 || true
+  rm -f "$HOME/Library/LaunchAgents/$LABEL.keeper.plist"
   say "Background service removed."
 }
 

@@ -174,6 +174,30 @@ if [ "$MODE" = "applet" ]; then
   fi
 fi
 
+# 5b. Keeper: a tiny launchd job that reopens Hangar.app every 30 seconds if it isn't running
+# (crash, force quit, Quit from the menu). It only runs `open`, so it never touches ~/Documents itself.
+KEEPER_LABEL="$BUNDLE_ID.keeper"
+KEEPER="$HOME/Library/LaunchAgents/$KEEPER_LABEL.plist"
+mkdir -p "$HOME/Library/LaunchAgents"
+cat > "$KEEPER" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$KEEPER_LABEL</string>
+  <key>ProgramArguments</key>
+  <array><string>/usr/bin/open</string><string>-g</string><string>$DEST</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>StartInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>/dev/null</string>
+  <key>StandardErrorPath</key><string>/dev/null</string>
+</dict>
+</plist>
+EOF
+launchctl bootout "gui/$(id -u)/$KEEPER_LABEL" >/dev/null 2>&1 || true
+launchctl bootstrap "gui/$(id -u)" "$KEEPER" >/dev/null 2>&1 && say "Keeper on: Hangar reopens itself within 30 seconds if it ever stops." \
+  || say "(Couldn't load the keeper job; Hangar still opens at login.)"
+
 # 6. Confirm the server answers.
 for _ in $(seq 1 30); do
   if curl -s -o /dev/null --max-time 2 "http://127.0.0.1:$PORT/api/state"; then

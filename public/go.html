@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starting… — Hangar</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  body{display:flex;justify-content:center;padding:48px 20px}
+  .go{position:relative;z-index:2;width:100%;max-width:820px}
+  .go h1{font-size:24px;margin:0 0 4px}
+  .go .sub{color:var(--dim);font-size:13.5px;margin-bottom:18px}
+  .go .sub b{color:var(--ink);font-weight:600}
+  .go .state{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:14px}
+  .go .state.bad{color:var(--red)}
+  .go pre{background:#05080c;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0;
+    font-family:var(--mono);font-size:12px;color:#b8c8d6;height:420px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+  .go .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .go a.btn,.go button.btn{padding:9px 14px;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;cursor:pointer;
+    border:1px solid var(--line-2);color:var(--ink);background:var(--panel-2);font-family:inherit}
+  .go .btn.primary{background:var(--amber);border-color:var(--amber);color:#1b1304}
+  .go .hide{display:none}
+</style>
+</head>
+<body>
+<div class="go">
+  <h1 id="name">Starting…</h1>
+  <div class="sub" id="cmd">&nbsp;</div>
+  <div class="state" id="state"><span class="spin"></span><span id="stateText">Starting the dev server…</span></div>
+  <pre id="log">Waiting for output…</pre>
+  <div class="row">
+    <a class="btn primary hide" id="openBtn" href="#">Open App</a>
+    <button class="btn hide" id="retryBtn">Try Again</button>
+    <a class="btn" href="/">Back to Hangar</a>
+  </div>
+</div>
+<script>
+"use strict";
+const id = new URLSearchParams(location.search).get("id");
+const $ = (x) => document.getElementById(x);
+let done = false;
+
+async function j(path, opts) {
+  const r = await fetch(path, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.error || r.statusText);
+  return body;
+}
+
+function fail(msg) {
+  done = true;
+  $("state").className = "state bad";
+  $("state").innerHTML = `<span>Couldn't start: ${msg.replace(/[&<]/g, (c) => c === "&" ? "&amp;" : "&lt;")}</span>`;
+  $("retryBtn").classList.remove("hide");
+  document.title = "Couldn't start — Hangar";
+}
+
+async function start() {
+  done = false;
+  $("state").className = "state";
+  $("state").innerHTML = '<span class="spin"></span><span id="stateText">Starting the dev server…</span>';
+  $("retryBtn").classList.add("hide");
+  try {
+    const r = await j(`/api/launch/${encodeURIComponent(id)}`, { method: "POST" });
+    $("cmd").innerHTML = `Running <b></b>`; $("cmd").querySelector("b").textContent = r.command;
+  } catch (e) {
+    await showLogs();
+    return fail(e.message);
+  }
+  watch();
+}
+
+async function showLogs() {
+  try {
+    const { logs } = await j(`/api/logs/${encodeURIComponent(id)}`);
+    if (logs.length) {
+      const box = $("log"), atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+      box.textContent = logs.join("\n");
+      if (atEnd) box.scrollTop = box.scrollHeight;
+    }
+  } catch {}
+}
+
+// Is the dev server actually answering yet? (Port printed ≠ ready.)
+async function answering(url) {
+  try { await fetch(url, { mode: "no-cors", cache: "no-store" }); return true; } catch { return false; }
+}
+
+async function watch() {
+  const t0 = Date.now();
+  while (!done) {
+    await showLogs();
+    let p;
+    try { p = (await j("/api/state")).projects.find((x) => x.id === id); } catch { p = null; }
+    if (p) {
+      if (p.run.state === "error" || (p.run.state === "stopped" && Date.now() - t0 > 1500)) {
+        return fail(p.run.lastLine ? p.run.lastLine.replace(/^\[hangar\] /, "") : "it stopped before it was ready. See the output above.");
+      }
+      if (p.run.url) {
+        $("stateText").textContent = `Waiting for ${p.run.url}…`;
+        $("openBtn").href = p.run.url; $("openBtn").classList.remove("hide");
+        if (await answering(p.run.url)) { done = true; location.replace(p.run.url); return; }
+      } else if (Date.now() - t0 > 60000) {
+        $("stateText").textContent = "Still starting. It hasn't printed a localhost address yet. If it's up, set its port with Edit in Hangar.";
+      }
+    }
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+}
+
+$("retryBtn").onclick = start;
+
+(async () => {
+  if (!id) return fail("no project given.");
+  try {
+    const p = (await j("/api/state")).projects.find((x) => x.id === id);
+    if (!p) return fail("unknown project.");
+    $("name").textContent = p.name;
+    document.title = `Starting ${p.name} — Hangar`;
+    // Already running? Go straight there.
+    if (p.run.state === "running" && p.run.url && await answering(p.run.url)) return location.replace(p.run.url);
+  } catch (e) {
+    return fail("Hangar isn't answering. " + e.message);
+  }
+  start();
+})();
+</script>
+</body>
+</html>

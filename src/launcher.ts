@@ -64,6 +64,7 @@ export function launch(id: string, cwd: string, command: string, knownPort: numb
     exitCode: null
   };
   runs.set(id, r);
+  r.logs.push(`$ ${command}`);
 
   child.stdout?.on("data", (d) => pushLog(r, d.toString()));
   child.stderr?.on("data", (d) => pushLog(r, d.toString()));
@@ -71,8 +72,9 @@ export function launch(id: string, cwd: string, command: string, knownPort: numb
     r.state = "error";
     r.logs.push(`[hangar] couldn't start: ${e.message}`);
   });
-  child.on("exit", (code) => {
+  child.on("exit", (code, signal) => {
     r.exitCode = code ?? null;
+    if (r.state !== "stopped") r.logs.push(`[hangar] process exited${code !== null ? ` with code ${code}` : signal ? ` (${signal})` : ""}`);
     // If it exited without ever serving, surface it as an error.
     r.state = r.state === "running" ? "stopped" : code && code !== 0 ? "error" : "stopped";
   });
@@ -88,9 +90,19 @@ export function launch(id: string, cwd: string, command: string, knownPort: numb
   return r;
 }
 
+/** Record a failure that happened before anything could start, so the page and logs show why. */
+export function fail(id: string, message: string): void {
+  const prev = runs.get(id);
+  if (prev && (prev.state === "running" || prev.state === "starting")) return;
+  runs.set(id, {
+    id, child: null as unknown as ChildProcess, state: "error", port: null, url: null,
+    startedAt: Date.now(), logs: [`[hangar] ${message}`], exitCode: null
+  });
+}
+
 export function stop(id: string): boolean {
   const r = runs.get(id);
-  if (!r || !r.child.pid) return false;
+  if (!r || !r.child?.pid) return false;
   try {
     process.kill(-r.child.pid, "SIGTERM"); // the whole process group
   } catch {
@@ -102,8 +114,9 @@ export function stop(id: string): boolean {
 
 export function status(id: string) {
   const r = runs.get(id);
-  if (!r) return { state: "stopped" as RunState, port: null, url: null, exitCode: null, startedAt: null };
-  return { state: r.state, port: r.port, url: r.url, exitCode: r.exitCode, startedAt: r.startedAt };
+  if (!r) return { state: "stopped" as RunState, port: null, url: null, exitCode: null, startedAt: null, lastLine: null };
+  return { state: r.state, port: r.port, url: r.url, exitCode: r.exitCode, startedAt: r.startedAt,
+           lastLine: r.logs.length ? r.logs[r.logs.length - 1] : null };
 }
 
 export function logs(id: string): string[] {

@@ -5,10 +5,22 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as db from "./projects.js";
 import * as launcher from "./launcher.js";
+import { resolveCommand, onPath } from "./detect.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = Fastify({ logger: false });
 const port = Number(process.env.PORT) || db.load().config.serverPort || 7777;
+
+app.addHook("onResponse", async (req, reply) => {
+  if (req.method === "GET") return; // only actions, not polling
+  console.log(`[hangar] ${req.method} ${req.url} → ${reply.statusCode}`);
+});
+
+/** The page reports its own errors here so they land in Hangar's log. */
+app.post<{ Body: { msg?: string } }>("/api/client-error", async (req) => {
+  console.log(`[hangar] page error: ${String(req.body?.msg ?? "").slice(0, 500)}`);
+  return { ok: true };
+});
 
 await app.register(fastifyStatic, {
   root: join(__dirname, "..", "public"),
@@ -49,9 +61,13 @@ app.post<{ Params: { id: string } }>("/api/launch/:id", async (req, reply) => {
   if (!rp || !db.repoExists(store.config, p)) {
     return reply.code(400).send({ error: "no repo on disk for this project" });
   }
-  const cmd = db.devCommand(store.config, p);
-  const r = launcher.launch(p.id, rp, cmd, p.port);
-  return { ok: true, state: r.state, url: r.url, command: cmd };
+  const resolved = resolveCommand(rp, p.devCommand);
+  if ("error" in resolved) {
+    launcher.fail(p.id, resolved.error);
+    return reply.code(400).send({ error: resolved.error });
+  }
+  const r = launcher.launch(p.id, rp, resolved.command, p.port);
+  return { ok: true, state: r.state, url: r.url, command: resolved.command };
 });
 
 /** Stop a project's dev server. */
@@ -73,13 +89,23 @@ app.post<{ Params: { id: string } }>("/api/editor/:id", async (req, reply) => {
   if (!rp || !db.repoExists(store.config, p)) {
     return reply.code(400).send({ error: "no repo on disk" });
   }
-  try {
-    const child = spawn(store.config.editor, [rp], { detached: true, stdio: "ignore", shell: true });
-    child.unref();
-    return { ok: true };
-  } catch (e) {
-    return reply.code(500).send({ error: String(e) });
+  // A CLI on PATH (code, cursor, zed) runs directly; anything else opens as a Mac app.
+  const ed = store.config.editor || "Visual Studio Code";
+  const APP: Record<string, string> = { code: "Visual Studio Code", cursor: "Cursor", zed: "Zed" };
+  const [cmd, args] = onPath(ed) ? [ed, [rp]] : ["/usr/bin/open", ["-a", APP[ed] || ed, rp]];
+  const result = await new Promise<{ code: number | null; err: string }>((resolve) => {
+    let err = "";
+    const child = spawn(cmd, args, { stdio: ["ignore", "ignore", "pipe"] });
+    child.stderr?.on("data", (d) => (err += d.toString()));
+    child.on("error", (e) => resolve({ code: -1, err: e.message }));
+    // `open` exits right away; a CLI editor may keep running, so don't wait on it forever.
+    child.on("exit", (code) => resolve({ code, err }));
+    setTimeout(() => { child.unref(); resolve({ code: 0, err: "" }); }, 3000);
+  });
+  if (result.code !== 0) {
+    return reply.code(500).send({ error: result.err.trim() || `couldn't open ${APP[ed] || ed}` });
   }
+  return { ok: true };
 });
 
 /** Save a per-project edit (status, port, devCommand, note) to projects.json. */

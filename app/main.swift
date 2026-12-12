@@ -38,6 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var quitting = false
     private var restarting = false
     private var crashCount = 0
+    private var missedPolls = 0
     private var lastStart = Date.distantPast
     private var state: HangarState?
     private var online = false
@@ -163,11 +164,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if Date().timeIntervalSince(lastStart) > 60 { crashCount = 0 }
         crashCount += 1
         appendLog("[hangar.app] server exited with code \(code) (attempt \(crashCount))")
-        guard crashCount <= 5 else {
-            appendLog("[hangar.app] giving up after 5 quick crashes — use Restart Server once it's fixed")
-            return
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.startServer() }
+        // Never give up: after 5 quick crashes, keep trying once a minute.
+        let delay: Double = crashCount <= 5 ? 2 : 60
+        if crashCount == 6 { appendLog("[hangar.app] 5 quick crashes — retrying every minute") }
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.startServer() }
     }
 
     // MARK: Polling
@@ -188,11 +188,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 guard let self else { return }
                 self.state = decoded
                 self.online = decoded != nil
+                self.checkHealth()
                 let n = decoded?.counts.running ?? 0
                 self.statusItem.button?.title = n > 0 ? "✈︎ \(n)" : "✈︎"
                 self.statusItem.button?.appearsDisabled = !self.online
             }
         }.resume()
+    }
+
+    // The server process can be alive but not answering (hung, or crashed inside watch mode).
+    // After ~12s of silence, restart it. If there's no server process at all, start one.
+    private func checkHealth() {
+        if online { missedPolls = 0; return }
+        missedPolls += 1
+        guard missedPolls >= 3, !restarting, !quitting else { return }
+        missedPolls = 0
+        if let s = server, s.isRunning {
+            appendLog("[hangar.app] server not answering — restarting it")
+            restarting = true
+            s.terminate()
+        } else if server == nil {
+            startServer()
+        }
     }
 
     private func post(_ path: String) {
@@ -272,7 +289,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(login)
         menu.addItem(.separator())
-        menu.addItem(item("Quit Hangar", #selector(quitApp), key: "q"))
+        menu.addItem(item("Quit Hangar (Reopens Within 30s)", #selector(quitApp), key: "q"))
     }
 
     private func item(_ title: String, _ action: Selector, key: String = "", rep: Any? = nil) -> NSMenuItem {

@@ -199,3 +199,8 @@ main{position:relative;z-index:2;padding:20px 22px 70px;max-width:1560px;margin:
 footer{position:relative;z-index:2;color:var(--faint);font-size:11.5px;text-align:center;padding:26px 20px 50px;line-height:1.8}
 footer .mono{color:var(--dim)}
 .conn a{color:var(--amber,#f5b544);text-decoration:underline;text-underline-offset:2px}
+.c-fail{display:block;color:var(--red);font-size:12px;font-family:var(--mono);cursor:pointer;margin:2px 0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-fail:hover{text-decoration:underline}
+.c-flash{font-size:12px;color:var(--cyan);margin-top:8px}
+.c-flash.bad{color:var(--red)}

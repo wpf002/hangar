@@ -1,5 +1,12 @@
 "use strict";
 
+// Send page errors to Hangar's log so they can be diagnosed without a browser console.
+window.addEventListener("error", (e) => report(`${e.message} @ ${e.filename}:${e.lineno}`));
+window.addEventListener("unhandledrejection", (e) => report(String(e.reason && e.reason.message || e.reason)));
+function report(msg) {
+  try { fetch("/api/client-error", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ msg }) }); } catch {}
+}
+
 const STATUS = {
   live:   { label: "Live",  cls: "s-live" },
   active: { label: "Ready", cls: "s-active" },
@@ -49,6 +56,7 @@ async function poll() {
     render();
   } catch (err) {
     console.error("[hangar] render failed:", err);
+    report("render failed: " + (err && err.stack || err));
   }
 }
 function setConn(online, msg) {
@@ -113,9 +121,12 @@ function cardHTML(p) {
         ? `<span class="no">Repo "${esc(p.repo)}" not found on disk</span>`
         : `<span class="no">No repo yet</span>`);
 
+  const failed = p.run.state === "error";
   const runBadge = running
     ? `<span class="c-run"><span class="beat"></span>${isStarting ? "Starting" : "Running"}${p.run.port ? " · :" + p.run.port : ""}</span>`
-    : "";
+    : failed
+      ? `<span class="c-fail" data-logs="${p.id}" title="Show logs">Couldn't start${p.run.lastLine ? " — " + esc(p.run.lastLine.replace(/^\[hangar\] /, "")) : ""}</span>`
+      : "";
 
   let actions = "";
   if (p.repoExists) {
@@ -147,6 +158,7 @@ function cardHTML(p) {
     <div class="c-repo">${repo}</div>
     ${p.note ? `<div class="c-note">${esc(p.note)}</div>` : ""}
     ${actions ? `<div class="c-actions">${actions}</div>` : ""}
+    ${flashHTML(p.id)}
     ${logs}
   </div>`;
 }
@@ -194,16 +206,23 @@ function wire() {
   });
 }
 
-async function doRun(id) {
+// Run opens a tab right away (in the click, so it isn't blocked). That tab starts the
+// project, shows its output while it boots, and turns into the app once it's serving.
+function doRun(id) {
+  const tab = window.open(`/go.html?id=${encodeURIComponent(id)}`, "_blank");
   starting.add(id); render();
-  try { await api(`/api/launch/${id}`, { method: "POST" }); }
-  catch (e) { alert("Couldn't start it: " + e.message); }
-  finally { starting.delete(id); setTimeout(poll, 400); }
+  if (!tab) {
+    // Pop-up blocked: start it from here and show the logs on the card instead.
+    openLogs.add(id);
+    api(`/api/launch/${id}`, { method: "POST" }).catch(() => {}).finally(() => { starting.delete(id); poll(); });
+    return;
+  }
+  setTimeout(() => { starting.delete(id); poll(); }, 1500);
 }
 async function doStop(id) { try { await api(`/api/stop/${id}`, { method: "POST" }); } catch {} setTimeout(poll, 300); }
 async function doEditor(id) {
-  try { await api(`/api/editor/${id}`, { method: "POST" }); }
-  catch (e) { alert("Couldn't open the editor: " + e.message + "\nSet config.editor in projects.json (for example \"cursor\")."); }
+  try { await api(`/api/editor/${id}`, { method: "POST" }); flash(id, "Opening in editor…"); }
+  catch (e) { flash(id, "Couldn't open the editor: " + e.message, true); }
 }
 function toggleLogs(id) { openLogs.has(id) ? openLogs.delete(id) : openLogs.add(id); render(); }
 async function refreshLogs(id) {
@@ -266,3 +285,17 @@ setInterval(tick, 1000); tick();
 
 poll();
 setInterval(poll, 2500);
+
+/* ---------- short status line on a card (survives re-renders) ---------- */
+const flashes = new Map(); // id -> { msg, bad, until }
+function flash(id, msg, bad) {
+  flashes.set(id, { msg, bad: !!bad, until: Date.now() + (bad ? 10000 : 3000) });
+  render();
+  setTimeout(render, (bad ? 10000 : 3000) + 50);
+}
+function flashHTML(id) {
+  const f = flashes.get(id);
+  if (!f) return "";
+  if (Date.now() > f.until) { flashes.delete(id); return ""; }
+  return `<div class="c-flash${f.bad ? " bad" : ""}">${esc(f.msg)}</div>`;
+}
